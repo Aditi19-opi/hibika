@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="./dist/output.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body class="mx-auto">
+    <header class="px-5 py-2 relative z-50">
+        <nav class="flex justify-between items-center">
+            <img src="assets/logo.svg" class="lg:w-auto w-[40%]" alt="" />
+
+            <!-- Desktop Menu -->
+            <div class="lg:flex justify-center gap-8 text-[16px] font-normal hidden">
+                <a href="/">HIBIKIについて</a>
+                <a href="/">店舗一覧 +</a>
+                <a href="/">メニュー</a>
+                <a href="/">お客様の声</a>
+                <a href="/">スタッフ紹介</a>
+                <a href="/">ブログ</a>
+                <a href="/">採用情報</a>
+            </div>
+
+            <!-- Mobile Icons -->
+            <div class="lg:hidden flex justify-center items-center gap-3">
+                <img src="assets/sticky1.png" alt="" />
+                <img src="assets/sticky2.0.png" alt="" />
+
+                <!-- Hamburger -->
+                <button id="menuBtn" class="relative w-8 h-8">
+                    <img id="hamburgerIcon" src="assets/bar.svg" class="absolute inset-0" alt="" />
+
+                    <span id="closeIcon" class="hidden absolute inset-0 text-3xl leading-none">
+                        ✕
+                    </span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu"
+            class="fixed left-0 right-0 top-15.5 bottom-0 bg-black/95 text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
+
+            <div class="px-10">
+                <!-- Menu Items -->
+                <div class="mt-8 space-y-6">
+
+                    <a href="/" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">HOME <span
+                                    class="text-xs">ホーム</span> </p>
+                        </div>
+                    </a>
+
+                    <a href="/about.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">ABOUT HIBIKI <span
+                                    class="text-xs ">HIBIKIについて</span> </p>
+
+                        </div>
+                    </a>
+
+                    <!-- Shop List -->
+                    <div>
+                        <button id="shopToggle" class="flex items-center justify-between w-full">
+                            <div class="flex items-center gap-2">
+                                <p class="text-[24px] font-semibold tracking-wider uppercase text-left">
+                                    SHOP LIST <span class="text-xs">店舗一覧</span>
+                                </p>
+                            </div>
+
+                            <span id="shopIcon" class="text-3xl">+</span>
+                        </button>
+
+                        <div id="shopSubmenu" class="hidden mt-5 ml-6 space-y-4 text-[15px] font-medium">
+                            <a href="#" class="block">ー　保土ヶ谷店</a>
+                            <a href="#" class="block">ー　南林間店</a>
+                            <a href="#" class="block">ー　中山店</a>
+                        </div>
+                    </div>
+
+                    <a href="/flow.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">FLOW <span
+                                    class="text-xs">ご利用の流れ</span> </p>
+
+                        </div>
+                    </a>
+
+                    <a href="/privacy.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">VOICE <span
+                                    class="text-xs">お客様の声</span> </p>
+
+                        </div>
+                    </a>
+
+                    <a href="/staff.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">STAFF <span
+                                    class="text-xs">スタッフ紹介</span></p>
+
+                        </div>
+                    </a>
+
+                    <a href="/menu.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">BLOG <span
+                                    class="text-xs">スタッフブログ</span></p>
+
+                        </div>
+                    </a>
+
+                    <a href="/contact.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">NEWS <span
+                                    class="text-xs">お知らせ</span></p>
+
+                        </div>
+                    </a>
+
+                    <a href="/recruit.html" class="block">
+                        <div class="flex items-center gap-2">
+                            <p class="text-[24px] font-semibold tracking-wider uppercase">RECRUIT <span
+                                    class="text-xs">採用情報</span></p>
+
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Bottom Buttons -->
+                <div class="mt-10 space-y-5">
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="#"
+                            class="bg-[#4CC764] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
+                            <img src="assets/sticky1.png" class="w-6" alt="">
+                            LINEで簡単予約
+                        </a>
+
+                        <a href="#"
+                            class="bg-[#ff4a00] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
+                            <img src="assets/sticky2.png" class="w-6" alt="">
+                            お問い合わせ
+                        </a>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-4">
+                            <a href="#">
+                                <img src="assets/y.png" class="w-10" alt="">
+                            </a>
+
+                            <a href="#">
+                                <img src="assets/fab.png" class="w-10" alt="">
+                            </a>
+
+                            <a href="#">
+                                <img src="assets/sticky1.png" class="w-10" alt="">
+                            </a>
+                        </div>
+
+                        <span class="text-sm text-gray-400">
+                            © 2026 HIBIKI
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <!-- hero -->
+    <section>
+        <div class="hidden md:block bg-cover bg-center h-screen"
+            style="background-image: url(&quot;./assets/hero.svg&quot;)">
+            <div class="p-15 flex flex-col justify-start gap-6 text-[#FFFFFF]">
+                <h1 class="mt-16  md:text-[70px] text-[40px] font-bold leading-20">
+                    心と体が響き合い、<br />
+                    変わっていく。
+                </h1>
+                <p class="md:text-[34px] text-[24px] font-bold">プライベートジム＆サロン</p>
+                <p class="md:text-[22px] text-[18px] font-normal">無理なく、心地よく、そして確実に。<br>
+                    整体・アロマ・パーソナルトレーニングを融合した独自メソッドで、<br>
+                    健康も美しさも、あなたらしく変えていきます。</p>
+                <p class="md:text-[42px] text-[28px] font-bold text-[#a29b9b] tracking-[10%]">CHIROPRATIC & AROMA <br>
+                    PERSONAL TRAINING</p>
+            </div>
+            <div class="hidden md:flex flex-col fixed right-0 top-57.75 gap-3">
+                <div class="flex flex-col gap-2 bg-[#4CC764] rounded w-[6.5%] min-w-17.5 items-center py-4 ">
+                    <img src="assets/sticky1.png" class="w-auto" alt="" />
+                    <div class="flex text-white font-bold text-[18px] items-start">
+                        <span class="tracking-[28%] [writing-mode:vertical-rl] [text-orientation:upright]">簡単予約</span>
+                        <span class="-mt-1 [writing-mode:vertical-rl] [text-orientation:upright]">LINEから</span>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2 bg-[#EA3700] rounded w-[6.5%] min-w-17.5 items-center py-4 ">
+                    <img src="assets/sticky2.png" class="w-auto" alt="" />
+                    <span
+                        class="tracking-[20%]  text-white [writing-mode:vertical-rl] [text-orientation:upright] font-bold">無料体験予約</span>
+                </div>
+            </div>
+        </div>
+
+        <img src="assets/mob.svg" class="w-full max-w-full md:hidden block" alt="">
+    </section>
+
+    <!-- hiriki -->
+    <section class="md:px-20 p-10">
+        <div class="flex flex-col gap-4 py-20">
+            <span class="w-fit md:text-[18px] text-[14px] font-bold border-2 border-black p-2">HIBIKIの独自メソッド</span>
+            <p class="md:text-[45px] text-[20px] font-bold">体と心が響き合う</p>
+            <p class="md:text-[45px] text-[20px] font-bold">
+                <span class="text-white bg-black px-5">本質的な</span>
+                コンディショニング
+            </p>
+            <p class="leading-loose md:text-[18px] text-[14px] font-bold">
+                私たちHIBIKIは、「カラダの変化」だけを目的としません。
+                本当に目指すのは、仕事・人生・日常が前向きに進み出すコンディションです。<br /><br />
+
+                身体は、筋肉や骨格だけで成り立っているわけではなく、呼吸・自律神経・思考・感情・生活習慣、すべてが影響し合うひとつのシステムです。<br />
+                共鳴メソッド™は、この心身のつながりに着目し、<br /><br />
+
+                <span class="md:text-[27px] text-[18px] text-[#EA3700]">
+                    整体 <span class="text-black">× </span>神経調整<span class="text-black">× </span>パーソナルトレーニング
+                    <span class="text-black">× </span> アロマコンディショニング</span><br />
+                を統合した総合コンディショニング理論です。
+            </p>
+        </div>
+    </section>
+
+    <!-- side img -->
+    <img src="assets/img1.svg" alt="" />
+
+    <!-- youtube -->
+    <section class="md:p-20 p-10 mx-auto">
+        <h2 class="text-center text-[30px] font-bold mb-7 ">HIBIKIの紹介動画</h2>
+        <img src="assets/youtube.svg" class="w-full max-w-full" alt="" />
+    </section>
+
+    <!-- images -->
+    <section class="mx-auto bg-[#F4F4F4] md:p-20 p-10">
+        <h1 class="md:text-[34px] text-[24px] font-bold text-center mb-5">
+            このような
+            <span class="text-white bg-black p-2">お悩み</span> をお持ちの方に<br />
+            ご利用いただいております
+        </h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:gap-3 gap-6 items-center">
+            <div class="bg-white">
+                <img src="assets/img2.svg" class="w-full max-w-full" alt="" />
+                <p class="text-center font-bold text-xl py-6">
+                    痩せたい・<br />
+                    身体を引き締めたい
+                </p>
+            </div>
+            <div class="bg-white">
+                <img src="assets/img3.svg" class="w-full max-w-full" alt="" />
+                <p class="text-center font-bold text-xl py-10">
+                    身体の痛みを改善したい
+                </p>
+            </div>
+            <div class="bg-white">
+                <img src="assets/img4.svg" class="w-full max-w-full" alt="" />
+                <p class="text-center font-bold text-xl py-6">
+                    運動不足の解消、<br />
+                    運動習慣を身につけたい
+                </p>
+            </div>
+            <div class="bg-white">
+                <img src="assets/img5.svg" class="w-full max-w-full" alt="" />
+                <p class="text-center font-bold text-xl py-6">
+                    スポーツの<br />
+                    パフォーマンスを上げたい
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- point -->
+    <section class="md:py-10 md:px-0 p-5">
+        <div
+            class="flex justify-center gap-8 md:gap-12 border-b border-black pb-4 px-3 md:items-center items-start md:w-[88%] mx-auto">
+            <h1 class="text-[clamp(2rem,8vw,5rem)] font-bold">POINT</h1>
+            <h2 class="text-[clamp(1rem,3vw,2rem)] font-bold text-left">
+                HIBIKIの強み<br />
+                ― 心と体を“理解から整える”コンディショニング ―
+            </h2>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-10 items-center mt-10 w-[94%] mx-auto lg:mx-0">
+            <img src="assets/p1.svg" class="w-full lg:w-1/2 object-cover" alt="" />
+            <div class="flex flex-col gap-4 w-full lg:w-1/2">
+                <h2 class="text-[#D9D9D9] text-[24px]">
+                    POINT <span class="text-[30px]">01</span>
+                </h2>
+                <p class="text-left font-bold text-[26px]">
+                    体の変化は、<br /><span class="text-[#EA3700]">
+                        心を理解することから始まる </span>
+                </p>
+                <p class="text-[16px]">
+                    HIBIKIでは、体の状態だけでなく、心理や行動の傾向まで丁寧に把握することを大切にしています。人によって、やる気が高まるタイミングや挫折しやすいポイントは異なります。
+                    その特性を理解したうえで、声のかけ方や進め方を設計することで、無理なく前向きに取り組める環境を整えます。
+                    「正しいやり方」を押し付けるのではなく、「あなた自身」を起点にするからこそ、自然な形で体の変化が積み重なっていきます。
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-center mt-10 w-[94%] mx-auto lg:ml-auto md:mr-0">
+            <div class="flex flex-col gap-4 w-full lg:w-1/2">
+                <h2 class="text-[#D9D9D9] text-[24px]">
+                    POINT <span class="text-[30px]">02</span>
+                </h2>
+                <p class="text-left font-bold text-[26px] md:whitespace-nowrap">
+                    トレーニングだけで終わらせない、<br /><span class="text-[#EA3700]">統合型サポート </span>
+                </p>
+                <p class="text-[16px]">
+                    HIBIKIのコンディショニングは、パーソナルトレーニングだけにとどまりません。整体や神経へのアプローチ、アロマコンディショニングなどを組み合わせ、心と体を総合的に整えていきます。
+                    不調の原因や目標は人それぞれ異なるため、画一的なメニューは行いません。その日の状態や目的に応じて最適な方法を選択し、体が本来持つ動きやすさと安定感を引き出します。
+                </p>
+            </div>
+            <img src="assets/p2.svg" class="w-full lg:w-1/2 object-cover" alt="" />
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-center mt-10 w-[94%] mx-auto lg:mx-0">
+            <img src="assets/p3.svg" class="w-full lg:w-1/2 object-cover" alt="" />
+            <div class="flex flex-col gap-4 w-full lg:w-1/2">
+                <h2 class="text-[#D9D9D9] text-[24px]">
+                    POINT <span class="text-[30px]">03</span>
+                </h2>
+                <p class="text-left font-bold text-[26px]">
+                    体の変化は、<br /><span class="text-[#EA3700]">
+                        心を理解することから始まる </span>
+                </p>
+                <p class="text-[16px]">
+                    HIBIKIでは、体の状態だけでなく、心理や行動の傾向まで丁寧に把握することを大切にしています。人によって、やる気が高まるタイミングや挫折しやすいポイントは異なります。
+                    その特性を理解したうえで、声のかけ方や進め方を設計することで、無理なく前向きに取り組める環境を整えます。
+                    「正しいやり方」を押し付けるのではなく、「あなた自身」を起点にするからこそ、自然な形で体の変化が積み重なっていきます。
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-center mt-10 w-[94%] mx-auto lg:ml-auto md:mr-0">
+            <div class="flex flex-col gap-4 w-full lg:w-1/2">
+                <h2 class="text-[#D9D9D9] text-[24px]">
+                    POINT <span class="text-[30px]">04</span>
+                </h2>
+                <p class="text-left font-bold text-[26px] md:whitespace-nowrap">
+                    トレーニングだけで終わらせない、<br /><span class="text-[#EA3700]">統合型サポート </span>
+                </p>
+                <p class="text-[16px]">
+                    HIBIKIのコンディショニングは、パーソナルトレーニングだけにとどまりません。整体や神経へのアプローチ、アロマコンディショニングなどを組み合わせ、心と体を総合的に整えていきます。
+                    不調の原因や目標は人それぞれ異なるため、画一的なメニューは行いません。その日の状態や目的に応じて最適な方法を選択し、体が本来持つ動きやすさと安定感を引き出します。
+                </p>
+            </div>
+            <img src="assets/p4.svg" class="w-full lg:w-1/2 object-cover" alt="" />
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-center mt-10 w-[94%] mx-auto lg:mx-0">
+            <img src="assets/p5.svg" class="w-full lg:w-1/2 object-cover" alt="" />
+            <div class="flex flex-col gap-4 w-full lg:w-1/2">
+                <h2 class="text-[#D9D9D9] text-[24px]">
+                    POINT <span class="text-[30px]">05</span>
+                </h2>
+                <p class="text-left font-bold text-[26px]">
+                    体の変化は、<br /><span class="text-[#EA3700]">
+                        心を理解することから始まる </span>
+                </p>
+                <p class="text-[16px]">
+                    HIBIKIでは、体の状態だけでなく、心理や行動の傾向まで丁寧に把握することを大切にしています。人によって、やる気が高まるタイミングや挫折しやすいポイントは異なります。
+                    その特性を理解したうえで、声のかけ方や進め方を設計することで、無理なく前向きに取り組める環境を整えます。
+                    「正しいやり方」を押し付けるのではなく、「あなた自身」を起点にするからこそ、自然な形で体の変化が積み重なっていきます。
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:p-20 p-10 mx-auto">
+            <div class="flex flex-col gap-3">
+                <img src="assets/p7.svg" class="w-full max-w-full" alt="" />
+                <h3 class="font-bold md:text-[20px] text-[18px]">
+                    <span class="text-[#EA3700]">手ぶらでOK！<br /></span>
+                    ウェア・タオル・飲み物はすべて無料
+                </h3>
+                <p class="text-[16px] font-normal">
+                    必要なものはすべて無料でレンタル、利用可能なため、手ぶらで気軽にお越しいただけます。
+                </p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <img src="assets/p6.svg" class="w-full max-w-full" alt="" />
+                <h3 class="font-bold md:text-[20px] text-[18px]">
+                    女性も安心！<br />
+                    <span class="text-[#EA3700] whitespace-nowrap">
+                        シャワールーム・各種アメニティを完備
+                    </span>
+                </h3>
+                <p class="text-[16px] font-normal">
+                    必要なものはすべて無料でレンタル、利用可能なため、手ぶらで気軽にお越しいただけます。
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <img src="assets/p7.svg" class="w-full max-w-full" alt="" />
+                <h3 class="font-bold md:text-[20px] text-[18px]">
+                    ご予約や質問などは<br />
+                    すべて <span class="text-[#EA3700]">公式LINEで完結！</span>
+                </h3>
+                <p class="text-[16px] font-normal">
+                    必要なものはすべて無料でレンタル、利用可能なため、手ぶらで気軽にお越しいただけます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- menu -->
+    <section class="md:p-20 p-10 bg-[#F4F4F4F4] opacity-95">
+        <div class="">
+            <h1 class="md:text-[85px] text-[35px] font-bold lg:-mt-43.75 mt-5">
+                HIBIQA MENU
+            </h1>
+            <p class="md:text-[30px] text-[24px] font-bold border-b border-black pb-10 mb-5">
+                メニュー
+            </p>
+            <p class="md:text-[38px] text-[28px] font-bold p-2">
+                お客様の目的や体質に合わせて、
+            </p>
+            <p class="md:text-[30px] text-[24px] font-bold">
+                <span class="text-white bg-black p-2">
+                    効果的なトレーニングメニュー </span>をご提供します。
+            </p>
+            <p class="text-[16px] font-normal p-2">
+                ※店舗によって提供サービスが異なる場合がございます。
+            </p>
+            <p class="md:text-[33px] text-[25px] font-bold text-[#FF0000]">
+                マウスオン時
+            </p>
+
+            <!-- 4 grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m1.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">01</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m2.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">02</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m3.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">03</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m4.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">04</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 ">
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m5.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">05</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m6.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">06</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m6.svg&quot;);
+            ">
+                    <div class="p-2">
+                        <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                            MENU <span class="md:text-[24px] text-[20px]">07</span>
+                        </h1>
+                        <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                            ボディメイクプログラム
+                        </p>
+                        <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                            「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button
+                class="flex justify-between items-center border border-black px-6 py-4 rounded-full mx-auto w-64 mt-10">
+                <span>メニューを見る</span>
+                <div class="flex justify-center items-center gap-2 w-1/4">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- same grid -->
+    <section class="md:px-20 md:py-10 px-10 py-5">
+        <p class="md:text-[33px] text-[25px] font-bold text-[#FF0000] mb-4">
+            マウスオン時
+        </p>
+
+        <!-- 4 grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m1.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">01</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m2.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">02</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m3.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">03</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m4.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">04</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m5.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">05</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m6.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">06</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cover bg-center w-full h-52 flex flex-col justify-end" style="
+              background-image:
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url(&quot;./assets/m6.svg&quot;);
+            ">
+                <div class="p-2">
+                    <h1 class="text-[18px] md:text-[20px] font-normal text-white">
+                        MENU <span class="md:text-[24px] text-[20px]">07</span>
+                    </h1>
+                    <p class="text-white md:text-[19px] text-[15px] mb-3 font-bold">
+                        ボディメイクプログラム
+                    </p>
+                    <p class="text-white text-[10px] md:text-[12px] leading-relaxed">
+                        「正しいトレーニングと食事内容を見直す」ことであなたを理想の身体へと導きます。
+                    </p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- voice -->
+    <section class="md:py-20 py-10">
+        <div class="flex flex-col justify-center items-center gap-4">
+            <h1 class="text-[35px] md:text-[85px] font-bold">VOICE</h1>
+            <h3 class="text-[25px] md:text-[30px] font-bold">お客様の声</h3>
+            <p class="text-[13px] md:text-[16px] font-normal">※個人の感想であり、効果を保証するものではありません</p>
+        </div>
+
+        <!-- <div class=" grid grid-cols-1 md:grid-cols-[580px_580px_580px] gap-5 mt-10">
+            <div class="border border-black ">
+                <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                <div class="px-4 py-8">
+                    <img src="assets/s1.svg" class=" w-full max-w-full" alt="">
+                    <p class="text-[15px] md:text-[20px] font-bold whitespace-nowrap">体つきが良くなったと言われるようになりました！</p>
+                    <p class="text-[12px] md:text-[16px] font-normal">40代/女性</p>
+                    <p>お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。</p>
+                </div>
+            </div>  
+            <div class="border border-black ">
+                <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                <div class="px-4 py-8">
+                    <img src="assets/s1.svg" class=" w-full max-w-full" alt="">
+                    <p class="text-[15px] md:text-[20px] font-bold whitespace-nowrap">体つきが良くなったと言われるようになりました！</p>
+                    <p class="text-[12px] md:text-[16px] font-normal">40代/女性</p>
+                    <p>お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。</p>
+                </div>
+            </div>  
+            <div class="border border-black ">
+                <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                <div class="px-4 py-8">
+                    <img src="assets/s1.svg" class=" w-full max-w-full" alt="">
+                    <p class="text-[15px] md:text-[20px] font-bold whitespace-nowrap">体つきが良くなったと言われるようになりました！</p>
+                    <p class="text-[12px] md:text-[16px] font-normal">40代/女性</p>
+                    <p>お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。</p>
+                </div>
+            </div>  
+ 
+        </div> -->
+
+        <div class="swiper mySwiper mt-10">
+            <div class="swiper-wrapper">
+                <!-- Card 1 -->
+                <div class="swiper-slide">
+                    <div class="border border-black">
+                        <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                        <div class="px-4 py-8">
+                            <img src="assets/s1.svg" class="w-full" alt="">
+                            <p class="text-[15px] md:text-[20px] font-bold">
+                                体つきが良くなったと言われるようになりました！
+                            </p>
+                            <p class="text-[12px] md:text-[16px]">40代/女性</p>
+                            <p>
+                                お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="swiper-slide">
+                    <div class="border border-black">
+                        <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                        <div class="px-4 py-8">
+                            <img src="assets/s1.svg" class="w-full" alt="">
+                            <p class="text-[15px] md:text-[20px] font-bold">
+                                体つきが良くなったと言われるようになりました！
+                            </p>
+                            <p class="text-[12px] md:text-[16px]">40代/女性</p>
+                            <p>
+                                お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="swiper-slide">
+                    <div class="border border-black">
+                        <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                        <div class="px-4 py-8">
+                            <img src="assets/s1.svg" class="w-full" alt="">
+                            <p class="text-[15px] md:text-[20px] font-bold">
+                                体つきが良くなったと言われるようになりました！
+                            </p>
+                            <p class="text-[12px] md:text-[16px]">40代/女性</p>
+                            <p>
+                                お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="border border-black">
+                        <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                        <div class="px-4 py-8">
+                            <img src="assets/s1.svg" class="w-full" alt="">
+                            <p class="text-[15px] md:text-[20px] font-bold">
+                                体つきが良くなったと言われるようになりました！
+                            </p>
+                            <p class="text-[12px] md:text-[16px]">40代/女性</p>
+                            <p>
+                                お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="border border-black">
+                        <span class="p-2 bg-[#EA3700] text-white">ボディメイクプログラム</span>
+                        <div class="px-4 py-8">
+                            <img src="assets/s1.svg" class="w-full" alt="">
+                            <p class="text-[15px] md:text-[20px] font-bold">
+                                体つきが良くなったと言われるようになりました！
+                            </p>
+                            <p class="text-[12px] md:text-[16px]">40代/女性</p>
+                            <p>
+                                お客様の声が入ります。お客様の声が入ります。お客様の声が入ります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dots -->
+            <div class="swiper-pagination mt-6"></div>
+        </div>
+    </section>
+
+    <!-- staff -->
+    <section class="md:p-20 p-10">
+        <div class="flex lg:flex-row flex-col justify-center items-center gap-10 border-y border-black py-20">
+            <div class="">
+                <span class="md:text-[85px] text-[35px] font-bold">STAFF</span>
+                <span class="font-bold text-[24px] md:text-[30px]">スタッフ紹介</span>
+                <p class="text-[12px] md:text-[16px] font-normal leading-relaxed">
+                    HIBIKIには、7つの専門メニューそれぞれに、資格と経験を備えたプロのトレーナーが在籍しています。<br>
+                    お客様一人ひとりの目的や状態に合わせて最適なプランやプログラムを設計し、目標に向けて丁寧に伴走します。</p>
+                <button
+                    class="flex justify-between items-center border border-black px-6 py-4 rounded-full mx-auto w-64 mt-10">
+                    <span>メニューを見る</span>
+                    <div class="flex justify-center items-center gap-2 w-1/4">
+                        <span class="flex-1 h-px bg-black"></span>
+                        <span class="w-3 h-3 rounded-full bg-black block"></span>
+                    </div>
+                </button>
+            </div>
+            <img src="assets/st.svg" class="w-full max-w-full" alt="">
+        </div>
+    </section>
+
+    <!-- location -->
+    <section class="md:pt-20 md:pb-72 p-10 bg-[#F4F4F4]">
+        <h1 class="md:text-[85px] text-[35px] font-bold text-center ">LOCATION</h1>
+        <h3 class="md:text-[30px] text-[24px] font-bold text-center mb-5">店舗一覧</h3>
+        <div class="flex flex-col gap-3">
+            <div
+                class="flex md:flex-row flex-col justify-between md:items-center items-start border-t border-black p-4">
+                <div class="flex justify-center items-center gap-5">
+                    <img src="assets/l1.svg" class="w-20 sm:w-auto shrink-0" alt="">
+                    <h5 class="md:text-[24px] text-[18px] font-bold">保土ヶ谷店<br>
+                        /HODOGAYA</h5>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+            <div
+                class="flex md:flex-row flex-col justify-between md:items-center items-start border-t border-black p-4">
+                <div class="flex justify-center items-center gap-5">
+                    <img src="assets/l1.svg" class="w-20 sm:w-auto shrink-0" alt="">
+                    <h5 class="md:text-[24px] text-[18px] font-bold">保土ヶ谷店<br>
+                        /HODOGAYA</h5>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+            <div
+                class="flex md:flex-row flex-col justify-between md:items-center items-start border-y border-black p-4">
+                <div class="flex justify-center items-center gap-5">
+                    <img src="assets/l1.svg" class="w-20 sm:w-auto shrink-0" alt="">
+                    <h5 class="md:text-[24px] text-[18px] font-bold">保土ヶ谷店<br>
+                        /HODOGAYA</h5>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <img src="assets/eimg.svg" class="w-ull max-w-full ml-auto mr-0 md:-mt-44" alt="">
+
+    <!-- staff blog -->
+    <section class="md:px-20 p-10">
+        <div class="border-b border-black p-4">
+            <h1 class="md:text-[85px] text-[35px] font-bold" style="word-spacing: 10px;">STAFF BLOG <span
+                    class="md:text-[30px] text-[22px] whitespace-nowrap font-bold">スタッフブログ</span>
+            </h1>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10">
+            <div class="shadow-2xl">
+                <img src="assets/b1.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class=" text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+            <div class="shadow-2xl">
+                <img src="assets/b2.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+            <div class="shadow-2xl">
+                <img src="assets/b3.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="shadow-2xl">
+                <img src="assets/b4.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+            <div class="shadow-2xl">
+                <img src="assets/b5.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+            <div class="shadow-2xl">
+                <img src="assets/b6.svg" class="w-full max-w-full" alt="">
+                <div class="p-4 mb-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="text-[clamp(12px,1.5vw,16px)] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+            </div>
+        </div>
+        <button class="flex justify-between items-center border border-black px-6 py-4 rounded-full mx-auto w-64 mt-10">
+            <span>メニューを見る</span>
+            <div class="flex justify-center items-center gap-2 w-1/4">
+                <span class="flex-1 h-px bg-black"></span>
+                <span class="w-3 h-3 rounded-full bg-black block"></span>
+            </div>
+        </button>
+    </section>
+
+    <!-- news -->
+    <section class="md:p-20 p-10 border-t border-black">
+        <h1 class="text-[35px] md:text-[85px] font-bold">NEWS <span
+                class="md:text-[30px] text-[24px] font-bold">お知らせ</span> </h1>
+
+        <div class="flex flex-col gap-3 mt-7">
+            <div class="flex justify-between md:items-center items-start border-t border-black p-10">
+                <div class="flex md:flex-row flex-col md:justify-center md:items-center gap-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+
+                    <p class="md:text-[16px] text-[12px] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+            <div class="flex justify-between md:items-center items-start border-t border-black p-10">
+                <div class="flex md:flex-row flex-col md:justify-center md:items-center gap-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="md:text-[16px] text-[12px] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+            <div class="flex justify-between md:items-center items-start border-y border-black p-10">
+                <div class="flex md:flex-row flex-col md:justify-center md:items-center gap-5">
+                    <p class="text-[#5D5D5D] md:text-[14px] text-[10px] font-bold">2025.01.01</p>
+                    <p class="md:text-[16px] text-[12px] font-bold">記事タイトルが入ります。記事タイトルが入ります。記事タイトルが入ります。</p>
+                </div>
+                <div class="flex justify-center items-center gap-2 w-20">
+                    <span class="flex-1 h-px bg-black"></span>
+                    <span class="w-3 h-3 rounded-full bg-black block"></span>
+                </div>
+            </div>
+        </div>
+        <button class="flex justify-between items-center border border-black px-6 py-4 rounded-full mx-auto w-64 mt-10">
+            <span>メニューを見る</span>
+            <div class="flex justify-center items-center gap-2 w-1/4">
+                <span class="flex-1 h-px bg-black"></span>
+                <span class="w-3 h-3 rounded-full bg-black block"></span>
+            </div>
+        </button>
+    </section>
+
+    <!-- contact -->
+    <section>
+        <div class="bg-cover bg-center w-full max-w-full" style=" background-image:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url(&quot;./assets/f.svg&quot;);">>
+            <div class="flex flex-col justify-center gap-6 items-center md:p-16 p-7">
+                <h1 class="md:text-[85px] text-[35px] text-white font-bold">CONTACT</h1>
+                <h2 class="text-white md:text-[38px] text-[25px] font-bold border-4 border-white p-4">無料体験予約受付中！</h2>
+                <p class="text-white md:text-[26px] text-[20px] font-bold">ご予約はLINEまたはお問い合わせフォームより受け付けています。</p>
+
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <button class="flex justify-center items-center gap-4 rounded-full bg-[#4CC764] p-5 ">
+                        <img src="assets/sticky1.png" alt="">
+                        <p class="text-white md:text-[20px] text-[14px] font-normal">LINEから無料体験予約する</p>
+                    </button>
+                    <button class="flex justify-center items-center gap-4 rounded-full bg-[#EA3700] p-5 ">
+                        <img src="assets/sticky2.png" alt="">
+                        <p class="text-white md:text-[20px] text-[14px] font-normal">フォームから予約する</p>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-black text-white md:p-20 p-10">
+        <div
+            class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[150px_200px_200px_200px_200px] gap-5 items-start border-b border-white pb-5 mb-6">
+            <h3 class="md:text-[24px] text-[18px] font-bold">HOME</h3>
+            <div class="flex flex-col md:justify-center md:items-center gap-5">
+                <h3 class="md:text-[24px] text-[18px] font-bold">ABOUT HIBIKI</h3>
+                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
+                    ー　HIBIKIについて<br />
+                    ー　お客様の声<br />
+                    ー　メニュー<br />
+                    ー　ご利用の流れ・FAQ<br />
+                    ー　スタッフ紹介<br />
+                    ー　採用情報
+                </p>
+            </div>
+            <div class="flex flex-col md:justify-center md:items-center gap-5">
+                <h3 class="md:text-[24px] text-[18px] font-bold">SHOP LIST</h3>
+                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
+                    ー　保土ヶ谷店 <br />
+                    ー　南林間店<br />
+                    ー　中山店
+                </p>
+            </div>
+            <div class="flex flex-col md:justify-center md:items-center gap-5">
+                <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
+                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
+                    ー　オーナーブログ<br />
+                    ー　スタッフブログ<br />
+                    ー　お知らせ
+                </p>
+            </div>
+            <div class="flex flex-col md:justify-center md:items-center gap-5">
+                <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
+                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
+                    ー　お問い合わせ<br />
+                    ー　個人情報保護方針
+                </p>
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row justify-between md:gap-16 gap-7  items-center p-4">
+            <div class="flex md:flex-row flex-col justify-center md:gap-20 gap-7 items-center">
+                <div class="flex flex-col">
+                    <img src="assets/f-logo.svg" alt="" />
+                    <p class="font-normal md:text-[20px] text-[15px] md:text-left text-center">
+                        Private Gym & Salon
+                    </p>
+                </div>
+                <p class="md:text-[18px] text-[14px] font-normal">
+                    【営業時間】9:00〜22:00<br />
+                    【営業日】月曜〜日曜（不定休）
+                </p>
+            </div>
+            <div class="flex justify-center items-center gap-5">
+                <img src="assets/y.png" alt="" />
+                <img src="assets/fab.png" alt="" />
+                <img src="assets/sticky1.png" alt="" />
+            </div>
+        </div>
+        <p class="text-[14px] md:text-[18px] font-normal mt-4 md:text-left text-center">©️ 2026 HIBIKI</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1200: {
+                    slidesPerView: 3,
+                },
+            },
+        });
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const menuBtn = document.getElementById("menuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+
+            const hamburgerIcon = document.getElementById("hamburgerIcon");
+            const closeIcon = document.getElementById("closeIcon");
+
+            menuBtn.addEventListener("click", () => {
+
+                mobileMenu.classList.toggle("translate-x-full");
+
+                hamburgerIcon.classList.toggle("hidden");
+                closeIcon.classList.toggle("hidden");
+
+                document.body.classList.toggle("overflow-hidden");
+
+            });
+
+        });
+        const shopToggle = document.getElementById("shopToggle");
+        const shopSubmenu = document.getElementById("shopSubmenu");
+        const shopIcon = document.getElementById("shopIcon");
+
+        if (shopToggle) {
+            shopToggle.addEventListener("click", () => {
+
+                shopSubmenu.classList.toggle("hidden");
+
+                if (shopSubmenu.classList.contains("hidden")) {
+                    shopIcon.textContent = "+";
+                } else {
+                    shopIcon.textContent = "−";
+                }
+
+            });
+        }
+
+    </script>
+</body>
+
+</html>
