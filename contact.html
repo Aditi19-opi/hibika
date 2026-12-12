@@ -1,547 +1,462 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ja">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact</title>
+  <title>ご予約・お問い合わせ｜HIBIKI Private Gym &amp; Salon</title>
+  <meta name="description"
+    content="HIBIKIへの無料体験予約・カウンセリング・各種お問い合わせは、お電話・各店舗公式LINE・お問い合わせフォームより受け付けております。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="./dist/output.css" />
 </head>
 
-<body class="mx-auto">
-  <header class="px-5 py-2 relative z-50">
-    <nav class="flex justify-between items-center">
-      <img src="assets/logo.svg" class="lg:w-auto w-[40%]" alt="" />
+<body class="bg-white text-[#111111] antialiased">
+  <div id="scrollProgress" class="hibiki-progress-bar" aria-hidden="true"></div>
 
-      <!-- Desktop Menu -->
-      <div class="lg:flex justify-center gap-8 text-[16px] font-normal hidden">
-        <a href="/">HIBIKIについて</a>
-        <a href="/">店舗一覧 +</a>
-        <a href="/">メニュー</a>
-        <a href="/">お客様の声</a>
-        <a href="/">スタッフ紹介</a>
-        <a href="/">ブログ</a>
-        <a href="/">採用情報</a>
+  <!-- Header -->
+  <header class="hibiki-header">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex justify-between items-center gap-6" aria-label="メインナビゲーション">
+      <a href="./index.html" class="shrink-0 flex items-center" aria-label="HIBIKI ホーム">
+        <img src="assets/logo.svg" class="h-8 sm:h-9 w-auto" alt="HIBIKI Private Gym &amp; Salon" />
+      </a>
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="./about.html" data-nav-page="about.html" class="hibiki-nav-link">HIBIKIについて</a>
+        <div class="relative">
+          <button id="desktopShopToggle" type="button" aria-expanded="false" aria-controls="desktopShopMenu" class="hibiki-nav-link cursor-pointer">
+            <span>店舗一覧</span><span class="text-xs font-bold text-[#ea3700]">+</span>
+          </button>
+          <div id="desktopShopMenu" class="hidden absolute left-0 top-full mt-3 w-52 rounded-xl border border-black/10 bg-white p-2 shadow-xl z-50">
+            <a href="./index.html#location" class="block rounded-lg px-3.5 py-2.5 text-sm font-medium hover:bg-[#f6f5f2] hover:text-[#ea3700]">全店舗一覧</a>
+            <a href="./index.html#store-hodogaya" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 保土ヶ谷店</a>
+            <a href="./index.html#store-minamirinkan" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 南林間店</a>
+            <a href="./index.html#store-nakayama" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 中山店</a>
+          </div>
+        </div>
+        <a href="./menu.html" data-nav-page="menu.html" class="hibiki-nav-link">メニュー</a>
+        <a href="./flow.html" data-nav-page="flow.html" class="hibiki-nav-link">ご利用の流れ</a>
+        <a href="./index.html#voice" class="hibiki-nav-link">お客様の声</a>
+        <a href="./staff.html" data-nav-page="staff.html" class="hibiki-nav-link">スタッフブログ</a>
+        <a href="./recruit.html" data-nav-page="recruit.html" class="hibiki-nav-link">採用情報</a>
+        <a href="./contact.html" class="ml-2 inline-flex items-center gap-2 rounded-full bg-[#ea3700] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c92d00] transition-all">無料体験予約</a>
       </div>
-
-      <!-- Mobile Icons -->
-      <div class="lg:hidden flex justify-center items-center gap-3">
-        <img src="assets/sticky1.png" alt="" />
-        <img src="assets/sticky2.0.png" alt="" />
-
-        <!-- Hamburger -->
-        <button id="menuBtn" class="relative w-8 h-8">
-          <img id="hamburgerIcon" src="assets/bar.svg" class="absolute inset-0" alt="" />
-
-          <span id="closeIcon" class="hidden absolute inset-0 text-3xl leading-none">
-            ✕
-          </span>
+      <div class="lg:hidden flex items-center gap-3">
+        <a href="./contact.html#line-contact" aria-label="LINEで簡単予約" class="inline-flex items-center justify-center rounded-lg bg-[#4CC764]/15 p-1.5"><img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="LINE予約" /></a>
+        <a href="./contact.html#contact-form" aria-label="お問い合わせフォーム" class="inline-flex items-center justify-center rounded-lg bg-[#EA3700]/15 p-1.5"><img src="assets/sticky2.0.png" class="w-6 h-6 object-contain" alt="お問い合わせ" /></a>
+        <button id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-black/15">
+          <img id="hamburgerIcon" src="assets/bar.svg" class="w-5 h-5" alt="" />
+          <span id="closeIcon" class="hidden text-xl font-bold leading-none">✕</span>
         </button>
       </div>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobileMenu"
-      class="fixed left-0 right-0 top-15.5 bottom-0 bg-black/95 text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
-
-      <div class="px-10">
-        <!-- Menu Items -->
-        <div class="mt-8 space-y-6">
-
-          <a href="/" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">HOME <span class="text-xs">ホーム</span> </p>
-            </div>
-          </a>
-
-          <a href="/about.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">ABOUT HIBIKI <span
-                  class="text-xs ">HIBIKIについて</span> </p>
-
-            </div>
-          </a>
-
-          <!-- Shop List -->
-          <div>
-            <button id="shopToggle" class="flex items-center justify-between w-full">
-              <div class="flex items-center gap-2">
-                <p class="text-[24px] font-semibold tracking-wider uppercase text-left">
-                  SHOP LIST <span class="text-xs">店舗一覧</span>
-                </p>
-              </div>
-
-              <span id="shopIcon" class="text-3xl">+</span>
+    <div id="mobileMenu" aria-hidden="true" class="fixed left-0 right-0 top-[61px] bottom-0 bg-[#0d0d0d]/95 backdrop-blur-md text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
+      <div class="px-8 py-8 max-w-lg mx-auto">
+        <div class="space-y-5">
+          <a href="./index.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">HOME <span class="text-xs font-normal text-white/60 ml-2">ホーム</span></p></a>
+          <a href="./about.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">ABOUT HIBIKI <span class="text-xs font-normal text-white/60 ml-2">HIBIKIについて</span></p></a>
+          <div class="border-b border-white/10 pb-3">
+            <button id="shopToggle" type="button" aria-expanded="false" aria-controls="shopSubmenu" class="flex items-center justify-between w-full text-left">
+              <p class="text-xl font-bold tracking-wider uppercase">SHOP LIST <span class="text-xs font-normal text-white/60 ml-2">店舗一覧</span></p>
+              <span id="shopIcon" class="text-2xl font-light text-[#ea3700]">+</span>
             </button>
-
-            <div id="shopSubmenu" class="hidden mt-5 ml-6 space-y-4 text-[15px] font-medium">
-              <a href="#" class="block">ー　保土ヶ谷店</a>
-              <a href="#" class="block">ー　南林間店</a>
-              <a href="#" class="block">ー　中山店</a>
+            <div id="shopSubmenu" class="hidden mt-4 ml-4 space-y-3 text-sm font-medium text-white/85">
+              <a href="./index.html#store-hodogaya" class="block hover:text-[#ea3700]">ー　保土ヶ谷店</a>
+              <a href="./index.html#store-minamirinkan" class="block hover:text-[#ea3700]">ー　南林間店</a>
+              <a href="./index.html#store-nakayama" class="block hover:text-[#ea3700]">ー　中山店</a>
             </div>
           </div>
-
-          <a href="/flow.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">FLOW <span class="text-xs">ご利用の流れ</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/privacy.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">VOICE <span class="text-xs">お客様の声</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/staff.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">STAFF <span class="text-xs">スタッフ紹介</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/menu.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">BLOG <span class="text-xs">スタッフブログ</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/contact.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">NEWS <span class="text-xs">お知らせ</span></p>
-
-            </div>
-          </a>
-
-          <a href="/recruit.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">RECRUIT <span class="text-xs">採用情報</span>
-              </p>
-
-            </div>
-          </a>
+          <a href="./menu.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">MENU / PRICE <span class="text-xs font-normal text-white/60 ml-2">メニュー・料金</span></p></a>
+          <a href="./flow.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">FLOW / FAQ <span class="text-xs font-normal text-white/60 ml-2">ご利用の流れ</span></p></a>
+          <a href="./index.html#voice" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">VOICE <span class="text-xs font-normal text-white/60 ml-2">お客様の声</span></p></a>
+          <a href="./staff.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">STAFF BLOG <span class="text-xs font-normal text-white/60 ml-2">スタッフブログ</span></p></a>
+          <a href="./index.html#news" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">NEWS <span class="text-xs font-normal text-white/60 ml-2">お知らせ</span></p></a>
+          <a href="./recruit.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">RECRUIT <span class="text-xs font-normal text-white/60 ml-2">採用情報</span></p></a>
         </div>
-
-        <!-- Bottom Buttons -->
-        <div class="mt-10 space-y-5">
-
+        <div class="mt-8 space-y-5">
           <div class="grid grid-cols-2 gap-3">
-            <a href="#"
-              class="bg-[#4CC764] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-              <img src="assets/sticky1.png" class="w-6" alt="">
-              LINEで簡単予約
-            </a>
-
-            <a href="#"
-              class="bg-[#ff4a00] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-              <img src="assets/sticky2.png" class="w-6" alt="">
-              お問い合わせ
-            </a>
+            <a href="./contact.html#line-contact" class="bg-[#4CC764] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky1.png" class="w-5" alt="" />LINEで簡単予約</a>
+            <a href="./contact.html#contact-form" class="bg-[#ea3700] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky2.png" class="w-5" alt="" />お問い合わせ</a>
           </div>
-
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-center pt-2">
             <div class="flex items-center gap-4">
-              <a href="#">
-                <img src="assets/y.png" class="w-10" alt="">
-              </a>
-
-              <a href="#">
-                <img src="assets/fab.png" class="w-10" alt="">
-              </a>
-
-              <a href="#">
-                <img src="assets/sticky1.png" class="w-10" alt="">
-              </a>
+              <a href="./index.html#video"><img src="assets/y.png" class="w-8" alt="YouTube" /></a>
+              <a href="./about.html"><img src="assets/fab.png" class="w-8" alt="Facebook" /></a>
+              <a href="./contact.html#line-contact"><img src="assets/sticky1.png" class="w-8" alt="LINE" /></a>
             </div>
-
-            <span class="text-sm text-gray-400">
-              © 2026 HIBIKI
-            </span>
+            <span class="text-xs text-white/50">© 2026 HIBIKI</span>
           </div>
         </div>
-
       </div>
     </div>
   </header>
 
-  <!-- hero -->
-  <section>
-    <div class="p-10 md:p-20 border-b border-black">
-      <h1 class="md:mt-16 md:text-[70px] text-[40px] font-bold md:leading-14 leading-7.5">
-        CONTACT<br />
-        <span class="text-[17px] md:text-[20px]">ご予約・お問い合わせ</span>
-      </h1>
+  <!-- Floating Dock -->
+  <aside class="hidden lg:flex flex-col fixed right-0 top-1/3 z-40 gap-2.5" aria-label="クイック予約">
+    <a href="./contact.html#line-contact" class="hibiki-dock-btn bg-[#4CC764]">
+      <img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">LINE簡単予約</span>
+    </a>
+    <a href="./contact.html#contact-form" class="hibiki-dock-btn bg-[#EA3700]">
+      <img src="assets/sticky2.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">無料体験予約</span>
+    </a>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="border-b border-[#111111] bg-[#f6f5f2]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <span class="hibiki-eyebrow">RESERVATION &amp; INQUIRY</span>
+      <h1 class="hibiki-display text-5xl sm:text-6xl lg:text-7xl mt-2">CONTACT</h1>
+      <p class="text-lg sm:text-xl font-bold mt-3">ご予約・お問い合わせ</p>
     </div>
-    <div class="hidden md:flex flex-col fixed right-0 top-57.75 gap-3">
-      <div class="flex flex-col gap-2 bg-[#4CC764] rounded w-[6.5%] min-w-17.5 items-center py-4">
-        <img src="assets/sticky1.png" class="w-auto" alt="" />
-        <div class="flex text-white font-bold text-[18px] items-start">
-          <span class="tracking-[28%] [writing-mode:vertical-rl] [text-orientation:upright]">簡単予約</span>
-          <span class="-mt-1 [writing-mode:vertical-rl] [text-orientation:upright]">LINEから</span>
+  </section>
+
+  <!-- Breadcrumb -->
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-2" aria-label="パンくずリスト">
+    <ol class="flex items-center gap-3 text-xs sm:text-sm text-[#525252]">
+      <li><a href="./index.html" class="hover:text-[#ea3700] font-medium">HOME</a></li>
+      <li class="w-8 h-px bg-[#111111]/40" aria-hidden="true"></li>
+      <li class="font-bold text-[#111111]">ご予約・お問い合わせ</li>
+    </ol>
+  </nav>
+
+  <!-- Phone Reservation Box -->
+  <section class="py-10 md:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8" data-reveal>
+      <div class="bg-[#111111] text-white rounded-2xl p-4 sm:p-6 shadow-xl">
+        <div class="border border-white/25 rounded-xl p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
+            <div class="text-center">
+              <img src="assets/f-logo.svg" class="h-10 w-auto mx-auto" alt="HIBIKI" />
+              <p class="font-display text-xs tracking-widest text-white/70 mt-2">Private Gym &amp; Salon</p>
+            </div>
+            <div class="text-center md:text-left space-y-2">
+              <p class="text-sm sm:text-lg text-white/85">お電話でのご予約・ご相談はこちら</p>
+              <a href="tel:0454599868"
+                class="block font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight hover:text-[#ff764d] transition-colors">
+                045-459-9868
+              </a>
+              <p class="text-xs sm:text-sm text-white/70">【営業時間】9:00〜22:00　【営業日】月曜〜日曜（不定休）</p>
+            </div>
+          </div>
+
+          <div class="mt-8 text-center">
+            <a href="#contact-form" class="hibiki-pill-btn hibiki-pill-btn--accent w-full sm:w-auto sm:min-w-80 justify-center">
+              <span>Webフォームから予約・相談する</span>
+              <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="flex flex-col gap-2 bg-[#EA3700] rounded w-[6.5%] min-w-17.5 items-center py-4">
-        <img src="assets/sticky2.png" class="w-auto" alt="" />
-        <span
-          class="tracking-[20%] text-white [writing-mode:vertical-rl] [text-orientation:upright] font-bold">無料体験予約</span>
       </div>
     </div>
   </section>
 
-  <div class="flex justify-start w-1/3 items-center gap-5 md:px-20 md:pt-10 p-10">
-    <p>HOME</p>
-    <span class="flex-1 h-px bg-black"></span>
-    <p class="whitespace-nowrap">スタッフブログ</p>
+  <!-- LINE Quick Store Contacts -->
+  <section id="line-contact" class="py-10 md:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-8" data-reveal>
+        <span class="hibiki-eyebrow text-[#4CC764]">OFFICIAL LINE</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">LINEから簡単相談・お問い合わせ</h2>
+        <p class="text-xs sm:text-sm text-[#525252] mt-2">ご希望の店舗をお選びのうえ、お気軽にメッセージをお送りください。</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="hibiki-card rounded-2xl p-7 flex flex-col justify-between gap-6" data-reveal data-reveal-delay="0">
+          <div>
+            <span class="font-display text-xs font-bold tracking-widest text-[#4CC764]">HODOGAYA</span>
+            <h3 class="text-xl sm:text-2xl font-bold mt-1">保土ヶ谷店</h3>
+            <span class="block h-1 w-10 bg-[#111111] mt-3"></span>
+          </div>
+          <a href="#contact-form"
+            class="hibiki-pill-btn w-full text-xs sm:text-sm">
+            <span>保土ヶ谷店に問い合わせ</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+
+        <div class="hibiki-card rounded-2xl p-7 flex flex-col justify-between gap-6" data-reveal data-reveal-delay="80">
+          <div>
+            <span class="font-display text-xs font-bold tracking-widest text-[#4CC764]">MINAMI-RINKAN</span>
+            <h3 class="text-xl sm:text-2xl font-bold mt-1">南林間店</h3>
+            <span class="block h-1 w-10 bg-[#111111] mt-3"></span>
+          </div>
+          <a href="#contact-form"
+            class="hibiki-pill-btn w-full text-xs sm:text-sm">
+            <span>南林間店に問い合わせ</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+
+        <div class="hibiki-card rounded-2xl p-7 flex flex-col justify-between gap-6 sm:col-span-2 lg:col-span-1" data-reveal data-reveal-delay="160">
+          <div>
+            <span class="font-display text-xs font-bold tracking-widest text-[#4CC764]">NAKAYAMA</span>
+            <h3 class="text-xl sm:text-2xl font-bold mt-1">中山店</h3>
+            <span class="block h-1 w-10 bg-[#111111] mt-3"></span>
+          </div>
+          <a href="#contact-form"
+            class="hibiki-pill-btn w-full text-xs sm:text-sm">
+            <span>中山店に問い合わせ</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6" data-reveal>
+    <div class="overflow-hidden rounded-2xl shadow-md">
+      <img src="assets/sc.svg" class="w-full h-auto object-cover" alt="HIBIKI スタジオカウンセリングイメージ" />
+    </div>
   </div>
 
-  <!-- number -->
-  <section class="md:p-20 p-10 text-white">
-    <div class="bg-black flex flex-col justify-between items-center p-5 border border-white">
-      <div class="p-5 border border-white w-full">
-        <div class="flex md:flex-row flex-col justify-center md:gap-20 gap-8 items-center">
-          <div class="flex flex-col">
-            <img src="assets/f-logo.svg" alt="" />
-            <p class="font-normal md:text-[20px] text-[15px] text-center">
-              Private Gym & Salon
-            </p>
+  <!-- Contact Form -->
+  <section id="contact-form" class="py-14 md:py-24">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center space-y-3 mb-12" data-reveal>
+        <span class="hibiki-eyebrow justify-center">WEB FORM</span>
+        <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl">CONTACT FORM</h2>
+        <p class="text-xl sm:text-2xl font-bold">お問い合わせフォーム</p>
+        <p class="text-xs sm:text-sm text-[#525252] leading-loose max-w-2xl mx-auto pt-2">
+          HIBIKIへのご予約やお問い合わせなどは下記フォームよりご確認いただけます。<br />
+          ご利用の際は、必ず「<a href="./privacy.html" class="underline hover:text-[#ea3700]">個人情報保護方針</a>」をご一読のうえ、必要事項をご入力ください。
+        </p>
+      </div>
+
+      <form id="contactForm" novalidate class="bg-white rounded-2xl border border-[#111111]/20 shadow-lg p-6 sm:p-12" data-reveal>
+        <div class="space-y-8 divide-y divide-black/10">
+          <!-- 店舗 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-2">
+            <label for="contactStore" class="lg:col-span-3 text-sm font-bold">お問い合わせ店舗</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7">
+              <select id="contactStore" name="store" required class="hibiki-field">
+                <option value="">店舗を選択してください</option>
+                <option value="hodogaya">保土ヶ谷店</option>
+                <option value="minamirinkan">南林間店</option>
+                <option value="nakayama">中山店</option>
+              </select>
+            </div>
           </div>
-          <div class="flex flex-col justify-center items-center md:gap-1 gap-2">
-            <p class="lg:text-[22px] text-[16px] font-normal">
-              お電話でのご予約はこちら
-            </p>
-            <p class="lg:text-[65px] text-[30px] font-normal">045‐459-9868</p>
-            <p class="lg:text-[16px] text-[12px] font-normal md:text-left text-center">
-              【営業時間】9:00〜22:00　【営業日】月曜〜日曜（不定休）
-            </p>
+
+          <!-- 項目 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-6">
+            <label for="contactTopic" class="lg:col-span-3 text-sm font-bold">お問い合わせ項目</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7">
+              <select id="contactTopic" name="topic" required class="hibiki-field">
+                <option value="">お問い合わせ項目を選択してください</option>
+                <option value="trial">無料体験トレーニング・施術のご予約</option>
+                <option value="counseling">無料カウンセリング・メニュー相談</option>
+                <option value="recruit">採用・カジュアル面談について</option>
+                <option value="other">その他のお問い合わせ</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 内容 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start pt-6">
+            <label for="contactMessage" class="lg:col-span-3 text-sm font-bold pt-2">お問い合わせ内容</label>
+            <div class="lg:col-span-2 pt-1">
+              <span class="inline-block rounded bg-[#a3a3a3] text-white text-[11px] font-bold px-3 py-1">任意</span>
+            </div>
+            <div class="lg:col-span-7">
+              <textarea id="contactMessage" name="message" rows="5" class="hibiki-field resize-y"
+                placeholder="ご希望のメニューやお身体のお悩みなどをご記入ください"></textarea>
+              <p class="text-xs text-[#525252] mt-2">
+                お問い合わせの詳細や希望のメニューなどがございましたらお気軽にご相談ください
+              </p>
+            </div>
+          </div>
+
+          <!-- お名前 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-6">
+            <label for="contactName" class="lg:col-span-3 text-sm font-bold">お名前</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7">
+              <input id="contactName" name="name" type="text" required class="hibiki-field" placeholder="例：山田 花子" />
+            </div>
+          </div>
+
+          <!-- フリガナ -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-6">
+            <label for="contactKana" class="lg:col-span-3 text-sm font-bold">フリガナ</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7">
+              <input id="contactKana" name="kana" type="text" required class="hibiki-field" placeholder="例：ヤマダ ハナコ" />
+            </div>
+          </div>
+
+          <!-- 年齢 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-6">
+            <label for="contactAge" class="lg:col-span-3 text-sm font-bold">年齢</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#a3a3a3] text-white text-[11px] font-bold px-3 py-1">任意</span>
+            </div>
+            <div class="lg:col-span-7">
+              <select id="contactAge" name="age" class="hibiki-field">
+                <option value="">年齢を選択してください</option>
+                <option value="20s">20代</option>
+                <option value="30s">30代</option>
+                <option value="40s">40代</option>
+                <option value="50s">50代</option>
+                <option value="60s+">60代以上</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 電話番号 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center pt-6">
+            <label for="contactTel" class="lg:col-span-3 text-sm font-bold">電話番号</label>
+            <div class="lg:col-span-2">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7">
+              <input id="contactTel" name="tel" type="tel" required class="hibiki-field" placeholder="例：090-1234-5678" />
+            </div>
+          </div>
+
+          <!-- メールアドレス -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start pt-6">
+            <label for="contactEmail" class="lg:col-span-3 text-sm font-bold pt-2">メールアドレス</label>
+            <div class="lg:col-span-2 pt-1">
+              <span class="inline-block rounded bg-[#111111] text-white text-[11px] font-bold px-3 py-1">必須</span>
+            </div>
+            <div class="lg:col-span-7 space-y-2.5">
+              <input id="contactEmail" name="email" type="email" required class="hibiki-field" placeholder="example@domain.jp" />
+              <p class="text-xs text-[#525252]">※確認のため、もう一度ご記入ください。</p>
+              <input id="contactEmailConfirm" name="email_confirm" type="email" required class="hibiki-field"
+                aria-label="メールアドレス（確認用）" placeholder="example@domain.jp" />
+            </div>
+          </div>
+
+          <!-- 予約希望日 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start pt-6">
+            <span class="lg:col-span-3 text-sm font-bold pt-2">予約希望日</span>
+            <div class="lg:col-span-2 pt-1">
+              <span class="inline-block rounded bg-[#a3a3a3] text-white text-[11px] font-bold px-3 py-1">任意</span>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <label for="prefDate1" class="text-xs font-bold whitespace-nowrap w-16">第一希望</label>
+                <input id="prefDate1" name="date1" type="date" class="hibiki-field sm:w-48" />
+                <select aria-label="第一希望の時間帯" name="time1" class="hibiki-field sm:w-48">
+                  <option value="">時間帯を選択</option>
+                  <option value="09-12">9:00〜12:00</option>
+                  <option value="12-15">12:00〜15:00</option>
+                  <option value="15-18">15:00〜18:00</option>
+                  <option value="18-22">18:00〜22:00</option>
+                </select>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <label for="prefDate2" class="text-xs font-bold whitespace-nowrap w-16">第二希望</label>
+                <input id="prefDate2" name="date2" type="date" class="hibiki-field sm:w-48" />
+                <select aria-label="第二希望の時間帯" name="time2" class="hibiki-field sm:w-48">
+                  <option value="">時間帯を選択</option>
+                  <option value="09-12">9:00〜12:00</option>
+                  <option value="12-15">12:00〜15:00</option>
+                  <option value="15-18">15:00〜18:00</option>
+                  <option value="18-22">18:00〜22:00</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
-        <button
-          class="flex justify-center gap-8 items-center px-6 md:py-4 py-2 rounded-full mx-auto w-full lg:w-1/2 mt-10 bg-[#EA3700]">
-          <span class="whitespace-nowrap">メニューを見る</span>
-          <div class="flex justify-center items-center gap-2 w-1/4">
-            <span class="flex-1 h-px bg-white"></span>
-            <span class="w-3 h-3 rounded-full bg-white block"></span>
+
+        <!-- Consent & Submit -->
+        <div class="mt-10 pt-8 border-t border-black/15 text-center space-y-4">
+          <label for="privacyConsent" class="inline-flex items-center justify-center gap-3 cursor-pointer">
+            <input id="privacyConsent" type="checkbox" required class="h-4 w-4 accent-[#ea3700]" />
+            <span class="text-sm font-medium">
+              <a href="./privacy.html" class="underline hover:text-[#ea3700]">個人情報保護方針</a>に同意する。
+            </span>
+          </label>
+          <p class="text-xs text-[#525252]">※ご同意いただけない場合は送信ができません。</p>
+
+          <div class="pt-3">
+            <button type="submit" class="hibiki-pill-btn hibiki-pill-btn--accent cursor-pointer min-w-64 justify-between">
+              <span>入力内容を確認する</span>
+              <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+            </button>
           </div>
-        </button>
-      </div>
+
+          <div id="contactFormStatus" class="hidden text-left" role="status" aria-live="polite"></div>
+        </div>
+      </form>
     </div>
   </section>
 
-  <!-- line -->
-  <section class="md:p-20 p-10">
-    <h1 class="md:text-[35px] text-[24px] font-bold">
-      LINEから簡単相談・お問い合わせ
-    </h1>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-      <div class="border border-black p-4 lg:p-8 flex flex-col justify-start gap-2 w-full">
-        <p class="text-[18px] md:text-[24px] font-bold">保土ヶ谷店</p>
-        <span class="h-1 bg-black w-1/7"></span>
-        <button class="flex justify-center gap-3 items-center border border-black px-6 py-4 rounded-full lg:w-75 w-[90%] my-10">
-          <span class="whitespace-nowrap md:text-[14px] text-[10px]">保土ヶ谷店に問い合わせ</span>
-          <div class="flex justify-center items-center gap-2 w-1/4">
-            <span class="flex-1 h-px bg-black"></span>
-            <span class="w-3 h-3 rounded-full bg-black block"></span>
-          </div>
-        </button>
-      </div>
-      <div class="border border-black p-4 lg:p-8 flex flex-col justify-start gap-2 w-full">
-        <p class="text-[18px] md:text-[24px] font-bold">保土ヶ谷店</p>
-        <span class="h-1 bg-black block w-1/7"></span>
-        <button class="flex justify-center gap-3 items-center border border-black px-6 py-4 rounded-full lg:w-75 w-[90%] my-10">
-          <span class="whitespace-nowrap md:text-[14px] text-[10px]">保土ヶ谷店に問い合わせ</span>
-          <div class="flex justify-center items-center gap-2 w-1/4">
-            <span class="flex-1 h-px bg-black"></span>
-            <span class="w-3 h-3 rounded-full bg-black block"></span>
-          </div>
-        </button>
-      </div>
-      <div class="border border-black p-4 md:p-8 flex flex-col justify-start gap-2 w-full">
-        <p class="text-[18px] md:text-[24px] font-bold">保土ヶ谷店</p>
-        <span class="h-1 bg-black w-1/7"></span>
-        <button class="flex justify-center gap-3 items-center border border-black px-6 py-4 rounded-full lg:w-75 w-[90%] my-10">
-          <span class="whitespace-nowrap md:text-[14px] text-[10px]">保土ヶ谷店に問い合わせ</span>
-          <div class="flex justify-center items-center gap-2 w-1/4">
-            <span class="flex-1 h-px bg-black"></span>
-            <span class="w-3 h-3 rounded-full bg-black block"></span>
-          </div>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <img src="assets/sc.svg" class="w-full max-w-full md:py-20 py-10" alt="" />
-
-  <!-- form -->
-  <section class="md:p-20 p-10">
-    <h1 class="md:text-[85px] text-[35px] font-bold text-center">
-      CONTACT FORM
-    </h1>
-    <h3 class="md:text-[30px] text-[25px] font-bold text-center">
-      お問い合わせフォーム
-    </h3>
-    <p class="md:text-[16px] text-[12px] font-normal md:text-center text-left md:my-16 my-8">
-      HIBIKIへのご予約やお問い合わせなどは下記フォームから送信できます。担当より折り返しご連絡いたします。<br />
-      お問い合わせフォームをご利用の際は、必ず「プライバシーポリシー」をご一読ください。<br />
-      内容に同意いただけましたら、下記フォームに必要事項をご入力の上、「入力内容確認画面へ」ボタンをクリックしてください。<br />
-      オンラインで予約をするためには「オンライン予約フォーム」をご利用ください。
-    </p>
-    <div class="mx-auto border border-black md:p-16 p-8">
-      <!-- Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-[180px_1fr_1fr] items-center gap-y-10">
-        <!-- 店舗 -->
-
-        <p class="text-[13px] font-bold ">お問い合わせ店舗</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-        <select class="lg:w-105 h-11.5 bg-[#f7f7f7] px-4 text-[13px] text-[#999] outline-none">
-          <option>店舗を選択してください</option>
-        </select>
-
-        <!-- 項目 -->
-        <p class="text-[13px] font-bold ">お問い合わせ項目</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-
-        <select class="lg:w-105 h-11.5 bg-[#f7f7f7] px-4 text-[13px] text-[#999] outline-none">
-          <option>お問い合わせ項目を選択してください</option>
-        </select>
-
-        <!-- 内容 -->
-        <p class="text-[13px] font-bold ">お問い合わせ内容</p>
-
-        <span class="bg-[#b5b5b5] text-white text-[11px] px-4 py-1 inline-block w-fit">
-          任意
-        </span>
-
-        <div>
-          <textarea class="w-full max-w-175 h-45 bg-[#f7f7f7] resize-none outline-none p-4"></textarea>
-
-          <p class="text-[11px] text-[#444] mt-2">
-            お問い合わせの詳細や希望のメニューなどがございましたらお気軽にご相談ください
-          </p>
+  <!-- Footer -->
+  <footer class="bg-[#0b0b0b] text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 border-b border-white/15 pb-12 mb-10">
+        <div><a href="./index.html" class="font-display text-lg font-bold hover:text-[#ea3700]">HOME</a></div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">ABOUT HIBIKI</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html" class="hover:text-white">ー HIBIKIについて</a></li>
+            <li><a href="./index.html#voice" class="hover:text-white">ー お客様の声</a></li>
+            <li><a href="./menu.html" class="hover:text-white">ー メニュー</a></li>
+            <li><a href="./flow.html" class="hover:text-white">ー ご利用の流れ・FAQ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフ紹介</a></li>
+            <li><a href="./recruit.html" class="hover:text-white">ー 採用情報</a></li>
+          </ul>
         </div>
-
-        <!-- 名前 -->
-        <p class="text-[13px] font-bold ">お名前</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-
-        <input type="text" class="w-full max-w-175 h-11.5 bg-[#f7f7f7] outline-none px-4" />
-
-        <!-- フリガナ -->
-        <p class="text-[13px] font-bold ">フリガナ</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-
-        <input type="text" class="w-full max-w-175 h-11.5 bg-[#f7f7f7] outline-none px-4" />
-
-        <!-- 年齢 -->
-        <p class="text-[13px] font-bold ">年齢</p>
-
-        <span class="bg-[#b5b5b5] text-white text-[11px] px-4 py-1 inline-block w-fit">
-          任意
-        </span>
-
-        <select class="lg:w-105 h-11.5 bg-[#f7f7f7] px-4 text-[13px] text-[#999] outline-none">
-          <option>年齢を選択してください。</option>
-        </select>
-
-        <!-- 電話番号 -->
-        <p class="text-[13px] font-bold ">電話番号</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-
-        <input type="tel" class="w-full max-w-175 h-11.5 bg-[#f7f7f7] outline-none px-4" />
-
-        <!-- メール -->
-        <p class="text-[13px] font-bold ">メールアドレス</p>
-
-        <span class="bg-black text-white text-[11px] px-4 py-1 inline-block w-fit">
-          必須
-        </span>
-
-        <div>
-          <input type="email" class="w-full max-w-175 h-11.5 bg-[#f7f7f7] outline-none px-4" />
-
-          <p class="text-[11px] text-[#444] mt-2">
-            ※確認のため、もう一度ご記入ください。
-          </p>
-
-          <input type="email" class="w-full max-w-175 h-11.5 bg-[#f7f7f7] outline-none px-4 mt-2" />
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">SHOP LIST</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./index.html#store-hodogaya" class="hover:text-white">ー 保土ヶ谷店</a></li>
+            <li><a href="./index.html#store-minamirinkan" class="hover:text-white">ー 南林間店</a></li>
+            <li><a href="./index.html#store-nakayama" class="hover:text-white">ー 中山店</a></li>
+          </ul>
         </div>
-
-        <!-- 予約希望日 -->
-        <p class="text-[13px] font-bold self-start">予約希望日</p>
-
-        <span class="bg-[#b5b5b5] text-white text-[11px] px-4 py-1 inline-block w-fit self-start">
-          任意
-        </span>
-
-        <div class="space-y-4">
-          <div class="flex md:flex-row flex-col md:items-center items-start gap-4">
-            <span class="text-[13px] whitespace-nowrap"> 第一希望 </span>
-
-            <input placeholder="2026/06/05" class="w-55 h-11.5 bg-[#f7f7f7] px-4 outline-none" />
-
-            <select class="w-55 h-11.5 bg-[#f7f7f7] px-4 text-[#999] outline-none">
-              <option>時間帯を選択</option>
-            </select>
-          </div>
-
-          <div class="flex md:flex-row flex-col md:items-center items-start gap-4">
-            <span class="text-[13px] whitespace-nowrap"> 第二希望 </span>
-
-            <input placeholder="2026/06/05" class="w-55 h-11.5 bg-[#f7f7f7] px-4 outline-none" />
-
-            <select class="w-55 h-11.5 bg-[#f7f7f7] px-4 text-[#999] outline-none">
-              <option>時間帯を選択</option>
-            </select>
-          </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">BLOG / NEWS</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html#message" class="hover:text-white">ー 代表メッセージ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフブログ</a></li>
+            <li><a href="./index.html#news" class="hover:text-white">ー お知らせ</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">CONTACT / LEGAL</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./contact.html" class="hover:text-white">ー お問い合わせ</a></li>
+            <li><a href="./privacy.html" class="hover:text-white">ー 個人情報保護方針</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- checkbox -->
-  <div class="text-center">
-    <div class="flex justify-center items-center gap-5">
-      <input type="checkbox" name="" id="" />
-      <p class="text-[12px] md:text-[16px] font-normal">
-        個人情報保護方針に同意する。
-      </p>
-    </div>
-    <p class="text-[10px] md:text-[14px] font-normal">
-      ※ご同意いただけない場合は送信ができません。
-    </p>
-    <button class="flex justify-between items-center border border-black px-6 py-4 rounded-full mx-auto w-64 my-10">
-      <span>メニューを見る</span>
-      <div class="flex justify-center items-center gap-2 w-1/4">
-        <span class="flex-1 h-px bg-black"></span>
-        <span class="w-3 h-3 rounded-full bg-black block"></span>
-      </div>
-    </button>
-  </div>
-
-  <!-- footer -->
-  <footer class="bg-black text-white md:p-20 p-10">
-    <div
-      class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[150px_200px_200px_200px_200px] gap-5 items-start border-b border-white pb-5 mb-6">
-      <h3 class="md:text-[24px] text-[18px] font-bold">HOME</h3>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">ABOUT HIBIKI</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　HIBIKIについて<br />
-          ー　お客様の声<br />
-          ー　メニュー<br />
-          ー　ご利用の流れ・FAQ<br />
-          ー　スタッフ紹介<br />
-          ー　採用情報
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">SHOP LIST</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　保土ヶ谷店 <br />
-          ー　南林間店<br />
-          ー　中山店
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　オーナーブログ<br />
-          ー　スタッフブログ<br />
-          ー　お知らせ
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　お問い合わせ<br />
-          ー　個人情報保護方針
-        </p>
-      </div>
-    </div>
-    <div class="flex flex-col md:flex-row justify-between md:gap-16 gap-7 items-center p-4">
-      <div class="flex md:flex-row flex-col justify-center md:gap-20 gap-7 items-center">
-        <div class="flex flex-col">
-          <img src="assets/f-logo.svg" alt="" />
-          <p class="font-normal md:text-[20px] text-[15px] md:text-left text-center">
-            Private Gym & Salon
-          </p>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-12">
+          <div class="text-center sm:text-left">
+            <img src="assets/f-logo.svg" class="h-9 w-auto mx-auto sm:mx-0" alt="HIBIKI" />
+            <p class="font-display text-xs tracking-widest text-white/70 mt-1.5">Private Gym &amp; Salon</p>
+          </div>
+          <p class="text-xs sm:text-sm text-white/80 leading-relaxed text-center sm:text-left">【営業時間】9:00〜22:00<br />【営業日】月曜〜日曜（不定休）</p>
         </div>
-        <p class="md:text-[18px] text-[14px] font-normal">
-          【営業時間】9:00〜22:00<br />
-          【営業日】月曜〜日曜（不定休）
-        </p>
+        <div class="flex items-center gap-4">
+          <a href="./index.html#video" aria-label="YouTube"><img src="assets/y.png" class="w-8 h-8 object-contain" alt="YouTube" /></a>
+          <a href="./about.html" aria-label="Facebook"><img src="assets/fab.png" class="w-8 h-8 object-contain" alt="Facebook" /></a>
+          <a href="./contact.html#line-contact" aria-label="LINE"><img src="assets/sticky1.png" class="w-8 h-8 object-contain" alt="LINE" /></a>
+        </div>
       </div>
-      <div class="flex justify-center items-center gap-5">
-        <img src="assets/y.png" alt="" />
-        <img src="assets/fab.png" alt="" />
-        <img src="assets/sticky1.png" alt="" />
-      </div>
+      <p class="text-xs text-white/50 mt-8 text-center md:text-left">© 2026 HIBIKI</p>
     </div>
-    <p class="text-[14px] md:text-[18px] font-normal mt-4 md:text-left text-center">
-      ©️ 2026 HIBIKI
-    </p>
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-      const menuBtn = document.getElementById("menuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const hamburgerIcon = document.getElementById("hamburgerIcon");
-      const closeIcon = document.getElementById("closeIcon");
-
-      menuBtn.addEventListener("click", () => {
-
-        mobileMenu.classList.toggle("translate-x-full");
-
-        hamburgerIcon.classList.toggle("hidden");
-        closeIcon.classList.toggle("hidden");
-
-        document.body.classList.toggle("overflow-hidden");
-
-      });
-
-    });
-    const shopToggle = document.getElementById("shopToggle");
-    const shopSubmenu = document.getElementById("shopSubmenu");
-    const shopIcon = document.getElementById("shopIcon");
-
-    if (shopToggle) {
-      shopToggle.addEventListener("click", () => {
-
-        shopSubmenu.classList.toggle("hidden");
-
-        if (shopSubmenu.classList.contains("hidden")) {
-          shopIcon.textContent = "+";
-        } else {
-          shopIcon.textContent = "−";
-        }
-
-      });
-    }
-  </script>
+  <button id="backToTop" type="button" class="hibiki-back-top" aria-label="ページ上部へ戻る">↑</button>
+  <script src="./src/js/main.js" defer></script>
 </body>
 
 </html>

@@ -1,16 +1,24 @@
 {
   "name": "hibika",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "HIBIKI — Private Gym & Salon static website built with Tailwind CSS v4 and Vanilla JS",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npx @tailwindcss/cli -i ./src/styles/main.css -o ./dist/output.css --minify",
+    "build:dev": "npx @tailwindcss/cli -i ./src/styles/main.css -o ./dist/output.css",
+    "watch": "npx @tailwindcss/cli -i ./src/styles/main.css -o ./dist/output.css --watch",
+    "check": "node ./scripts/verify-site.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "hibiki",
+    "personal-training",
+    "salon",
+    "tailwindcss",
+    "static-site"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
+  "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",
     "tailwindcss": "^4.3.0"
   }

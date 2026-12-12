@@ -1,719 +1,601 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>recruit</title>
+  <title>採用情報｜HIBIKI Private Gym &amp; Salon</title>
+  <meta name="description"
+    content="HIBIKIのパーソナルトレーナー・アロマセラピスト採用情報。働く6つの魅力、独立支援制度、代表メッセージ、募集要項をご案内します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="./dist/output.css" />
 </head>
 
-<body class="mx-auto">
-  <header class="px-5 py-2 relative z-50">
-    <nav class="flex justify-between items-center">
-      <img src="assets/logo.svg" class="lg:w-auto w-[40%]" alt="" />
+<body class="bg-white text-[#111111] antialiased">
+  <div id="scrollProgress" class="hibiki-progress-bar" aria-hidden="true"></div>
 
-      <!-- Desktop Menu -->
-      <div class="lg:flex justify-center gap-8 text-[16px] font-normal hidden">
-        <a href="/">HIBIKIについて</a>
-        <a href="/">店舗一覧 +</a>
-        <a href="/">メニュー</a>
-        <a href="/">お客様の声</a>
-        <a href="/">スタッフ紹介</a>
-        <a href="/">ブログ</a>
-        <a href="/">採用情報</a>
+  <!-- Header -->
+  <header class="hibiki-header">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex justify-between items-center gap-6" aria-label="メインナビゲーション">
+      <a href="./index.html" class="shrink-0 flex items-center" aria-label="HIBIKI ホーム">
+        <img src="assets/logo.svg" class="h-8 sm:h-9 w-auto" alt="HIBIKI Private Gym &amp; Salon" />
+      </a>
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="./about.html" data-nav-page="about.html" class="hibiki-nav-link">HIBIKIについて</a>
+        <div class="relative">
+          <button id="desktopShopToggle" type="button" aria-expanded="false" aria-controls="desktopShopMenu" class="hibiki-nav-link cursor-pointer">
+            <span>店舗一覧</span><span class="text-xs font-bold text-[#ea3700]">+</span>
+          </button>
+          <div id="desktopShopMenu" class="hidden absolute left-0 top-full mt-3 w-52 rounded-xl border border-black/10 bg-white p-2 shadow-xl z-50">
+            <a href="./index.html#location" class="block rounded-lg px-3.5 py-2.5 text-sm font-medium hover:bg-[#f6f5f2] hover:text-[#ea3700]">全店舗一覧</a>
+            <a href="./index.html#store-hodogaya" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 保土ヶ谷店</a>
+            <a href="./index.html#store-minamirinkan" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 南林間店</a>
+            <a href="./index.html#store-nakayama" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 中山店</a>
+          </div>
+        </div>
+        <a href="./menu.html" data-nav-page="menu.html" class="hibiki-nav-link">メニュー</a>
+        <a href="./flow.html" data-nav-page="flow.html" class="hibiki-nav-link">ご利用の流れ</a>
+        <a href="./index.html#voice" class="hibiki-nav-link">お客様の声</a>
+        <a href="./staff.html" data-nav-page="staff.html" class="hibiki-nav-link">スタッフブログ</a>
+        <a href="./recruit.html" data-nav-page="recruit.html" class="hibiki-nav-link">採用情報</a>
+        <a href="./contact.html" class="ml-2 inline-flex items-center gap-2 rounded-full bg-[#ea3700] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c92d00] transition-all">無料体験予約</a>
       </div>
-
-      <!-- Mobile Icons -->
-      <div class="lg:hidden flex justify-center items-center gap-3">
-        <img src="assets/sticky1.png" alt="" />
-        <img src="assets/sticky2.0.png" alt="" />
-
-        <!-- Hamburger -->
-        <button id="menuBtn" class="relative w-8 h-8">
-          <img id="hamburgerIcon" src="assets/bar.svg" class="absolute inset-0" alt="" />
-
-          <span id="closeIcon" class="hidden absolute inset-0 text-3xl leading-none">
-            ✕
-          </span>
+      <div class="lg:hidden flex items-center gap-3">
+        <a href="./contact.html#line-contact" aria-label="LINEで簡単予約" class="inline-flex items-center justify-center rounded-lg bg-[#4CC764]/15 p-1.5"><img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="LINE予約" /></a>
+        <a href="./contact.html#contact-form" aria-label="お問い合わせフォーム" class="inline-flex items-center justify-center rounded-lg bg-[#EA3700]/15 p-1.5"><img src="assets/sticky2.0.png" class="w-6 h-6 object-contain" alt="お問い合わせ" /></a>
+        <button id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-black/15">
+          <img id="hamburgerIcon" src="assets/bar.svg" class="w-5 h-5" alt="" />
+          <span id="closeIcon" class="hidden text-xl font-bold leading-none">✕</span>
         </button>
       </div>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobileMenu"
-      class="fixed left-0 right-0 top-15.5 bottom-0 bg-black/95 text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
-
-      <div class="px-10">
-        <!-- Menu Items -->
-        <div class="mt-8 space-y-6">
-
-          <a href="/" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">HOME <span class="text-xs">ホーム</span> </p>
-            </div>
-          </a>
-
-          <a href="/about.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">ABOUT HIBIKI <span
-                  class="text-xs ">HIBIKIについて</span> </p>
-
-            </div>
-          </a>
-
-          <!-- Shop List -->
-          <div>
-            <button id="shopToggle" class="flex items-center justify-between w-full">
-              <div class="flex items-center gap-2">
-                <p class="text-[24px] font-semibold tracking-wider uppercase text-left">
-                  SHOP LIST <span class="text-xs">店舗一覧</span>
-                </p>
-              </div>
-
-              <span id="shopIcon" class="text-3xl">+</span>
+    <div id="mobileMenu" aria-hidden="true" class="fixed left-0 right-0 top-[61px] bottom-0 bg-[#0d0d0d]/95 backdrop-blur-md text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
+      <div class="px-8 py-8 max-w-lg mx-auto">
+        <div class="space-y-5">
+          <a href="./index.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">HOME <span class="text-xs font-normal text-white/60 ml-2">ホーム</span></p></a>
+          <a href="./about.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">ABOUT HIBIKI <span class="text-xs font-normal text-white/60 ml-2">HIBIKIについて</span></p></a>
+          <div class="border-b border-white/10 pb-3">
+            <button id="shopToggle" type="button" aria-expanded="false" aria-controls="shopSubmenu" class="flex items-center justify-between w-full text-left">
+              <p class="text-xl font-bold tracking-wider uppercase">SHOP LIST <span class="text-xs font-normal text-white/60 ml-2">店舗一覧</span></p>
+              <span id="shopIcon" class="text-2xl font-light text-[#ea3700]">+</span>
             </button>
-
-            <div id="shopSubmenu" class="hidden mt-5 ml-6 space-y-4 text-[15px] font-medium">
-              <a href="#" class="block">ー　保土ヶ谷店</a>
-              <a href="#" class="block">ー　南林間店</a>
-              <a href="#" class="block">ー　中山店</a>
+            <div id="shopSubmenu" class="hidden mt-4 ml-4 space-y-3 text-sm font-medium text-white/85">
+              <a href="./index.html#store-hodogaya" class="block hover:text-[#ea3700]">ー　保土ヶ谷店</a>
+              <a href="./index.html#store-minamirinkan" class="block hover:text-[#ea3700]">ー　南林間店</a>
+              <a href="./index.html#store-nakayama" class="block hover:text-[#ea3700]">ー　中山店</a>
             </div>
           </div>
-
-          <a href="/flow.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">FLOW <span class="text-xs">ご利用の流れ</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/privacy.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">VOICE <span class="text-xs">お客様の声</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/staff.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">STAFF <span class="text-xs">スタッフ紹介</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/menu.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">BLOG <span class="text-xs">スタッフブログ</span>
-              </p>
-
-            </div>
-          </a>
-
-          <a href="/contact.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">NEWS <span class="text-xs">お知らせ</span></p>
-
-            </div>
-          </a>
-
-          <a href="/recruit.html" class="block">
-            <div class="flex items-center gap-2">
-              <p class="text-[24px] font-semibold tracking-wider uppercase">RECRUIT <span class="text-xs">採用情報</span>
-              </p>
-
-            </div>
-          </a>
+          <a href="./menu.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">MENU / PRICE <span class="text-xs font-normal text-white/60 ml-2">メニュー・料金</span></p></a>
+          <a href="./flow.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">FLOW / FAQ <span class="text-xs font-normal text-white/60 ml-2">ご利用の流れ</span></p></a>
+          <a href="./index.html#voice" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">VOICE <span class="text-xs font-normal text-white/60 ml-2">お客様の声</span></p></a>
+          <a href="./staff.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">STAFF BLOG <span class="text-xs font-normal text-white/60 ml-2">スタッフブログ</span></p></a>
+          <a href="./index.html#news" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">NEWS <span class="text-xs font-normal text-white/60 ml-2">お知らせ</span></p></a>
+          <a href="./recruit.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">RECRUIT <span class="text-xs font-normal text-white/60 ml-2">採用情報</span></p></a>
         </div>
-
-        <!-- Bottom Buttons -->
-        <div class="mt-10 space-y-5">
-
+        <div class="mt-8 space-y-5">
           <div class="grid grid-cols-2 gap-3">
-            <a href="#"
-              class="bg-[#4CC764] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-              <img src="assets/sticky1.png" class="w-6" alt="">
-              LINEで簡単予約
-            </a>
-
-            <a href="#"
-              class="bg-[#ff4a00] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-              <img src="assets/sticky2.png" class="w-6" alt="">
-              お問い合わせ
-            </a>
+            <a href="./contact.html#line-contact" class="bg-[#4CC764] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky1.png" class="w-5" alt="" />LINEで簡単予約</a>
+            <a href="./contact.html#contact-form" class="bg-[#ea3700] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky2.png" class="w-5" alt="" />お問い合わせ</a>
           </div>
-
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-center pt-2">
             <div class="flex items-center gap-4">
-              <a href="#">
-                <img src="assets/y.png" class="w-10" alt="">
-              </a>
-
-              <a href="#">
-                <img src="assets/fab.png" class="w-10" alt="">
-              </a>
-
-              <a href="#">
-                <img src="assets/sticky1.png" class="w-10" alt="">
-              </a>
+              <a href="./index.html#video"><img src="assets/y.png" class="w-8" alt="YouTube" /></a>
+              <a href="./about.html"><img src="assets/fab.png" class="w-8" alt="Facebook" /></a>
+              <a href="./contact.html#line-contact"><img src="assets/sticky1.png" class="w-8" alt="LINE" /></a>
             </div>
-
-            <span class="text-sm text-gray-400">
-              © 2026 HIBIKI
-            </span>
+            <span class="text-xs text-white/50">© 2026 HIBIKI</span>
           </div>
         </div>
-
       </div>
     </div>
   </header>
 
-  <!-- hero -->
-  <section>
-    <div class="p-10 md:p-20 border-b border-black">
-      <h1 class="lg:mt-16 md:text-[70px] text-[40px] font-bold md:leading-14 leading-7.5">
-        RECRUIT<br />
-        <span class="text-[17px] md:text-[20px]">採用情報</span>
-      </h1>
+  <!-- Floating Dock -->
+  <aside class="hidden lg:flex flex-col fixed right-0 top-1/3 z-40 gap-2.5" aria-label="クイック予約">
+    <a href="./contact.html#line-contact" class="hibiki-dock-btn bg-[#4CC764]">
+      <img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">LINE簡単予約</span>
+    </a>
+    <a href="./contact.html#contact-form" class="hibiki-dock-btn bg-[#EA3700]">
+      <img src="assets/sticky2.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">無料体験予約</span>
+    </a>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="border-b border-[#111111] bg-[#f6f5f2]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <span class="hibiki-eyebrow">CAREERS AT HIBIKI</span>
+      <h1 class="hibiki-display text-5xl sm:text-6xl lg:text-7xl mt-2">RECRUIT</h1>
+      <p class="text-lg sm:text-xl font-bold mt-3">採用情報</p>
     </div>
-    <div class="hidden lg:flex flex-col fixed right-0 top-57.75 gap-3">
-      <div class="flex flex-col gap-2 bg-[#4CC764] rounded w-[6.5%] min-w-17.5 items-center py-4">
-        <img src="assets/sticky1.png" class="w-auto" alt="" />
-        <div class="flex text-white font-bold text-[18px] items-start">
-          <span class="tracking-[28%] [writing-mode:vertical-rl] [text-orientation:upright]">簡単予約</span>
-          <span class="-mt-1 [writing-mode:vertical-rl] [text-orientation:upright]">LINEから</span>
+  </section>
+
+  <!-- Breadcrumb -->
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-2" aria-label="パンくずリスト">
+    <ol class="flex items-center gap-3 text-xs sm:text-sm text-[#525252]">
+      <li><a href="./index.html" class="hover:text-[#ea3700] font-medium">HOME</a></li>
+      <li class="w-8 h-px bg-[#111111]/40" aria-hidden="true"></li>
+      <li class="font-bold text-[#111111]">採用情報</li>
+    </ol>
+  </nav>
+
+  <!-- ABOUT US -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6" data-reveal>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 border-b-2 border-[#111111] pb-4">
+            <h2 class="hibiki-display text-4xl sm:text-5xl lg:text-6xl">ABOUT US</h2>
+            <p class="text-xl sm:text-2xl font-bold">HIBIKIとは</p>
+          </div>
+          <p class="text-2xl sm:text-3xl font-black leading-snug tracking-wide">
+            身体の悩みに、<br />
+            トレーニングだけで終わらせない。<br />
+            <span class="text-[#ea3700]">トータルボディコンディショニング。</span>
+          </p>
+          <p class="text-sm sm:text-base leading-loose text-[#333333]">
+            HIBIKIは、神奈川を中心に“トータルボディコンディショニング”を提供するパーソナルジムです。パーソナルトレーニングを軸に、整体・アロマ・フェイシャル等を組み合わせ、肩こりや腰痛の改善からダイエット、ボディメイクまで一人ひとりに最適化いたします。経験豊富なトレーナーがカウンセリング〜設計〜継続支援まで伴走し、「身体のことで悩んだらHIBIKI」と想起される品質を追求。ペアトレーニングやオンライン対応もあり、現場で学びながら成長できる環境です。
+          </p>
         </div>
-      </div>
-      <div class="flex flex-col gap-2 bg-[#EA3700] rounded w-[6.5%] min-w-17.5 items-center py-4">
-        <img src="assets/sticky2.png" class="w-auto" alt="" />
-        <span
-          class="tracking-[20%] text-white [writing-mode:vertical-rl] [text-orientation:upright] font-bold">無料体験予約</span>
+        <div class="lg:col-span-6" data-reveal="right" data-reveal-delay="120">
+          <div class="overflow-hidden rounded-2xl border border-black/10 shadow-lg">
+            <img src="assets/r1.svg" class="w-full h-auto object-cover" alt="HIBIKI トレーナーの現場" />
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="flex justify-start w-[72%] md:w-1/3 items-center gap-5 md:px-20 md:pt-10 p-10">
-    <p>HOME</p>
-    <span class="flex-1 h-px bg-black"></span>
-    <p class="whitespace-nowrap">採用情報</p>
+  <!-- 6 Attractions -->
+  <section class="py-16 md:py-24 bg-[#f6f5f2]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-12" data-reveal>
+        <span class="hibiki-eyebrow justify-center">6 BENEFITS</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-2">
+          HIBIKIで働く <span class="text-3xl sm:text-4xl text-[#ea3700]">6</span>つの魅力
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="0">
+          <img src="assets/c1.png" class="h-20 w-auto object-contain" alt="働き方を選べる" />
+          <h3 class="text-lg font-bold">働き方を選べる</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            社員／業務委託／アルバイト・パートなど働き方多数！自分のライフスタイルに合った働き方を選ぶことができます。
+          </p>
+        </article>
+
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="60">
+          <img src="assets/c2.png" class="h-20 w-auto object-contain" alt="現場裁量" />
+          <h3 class="text-lg font-bold">マニュアルに縛られない<br />現場裁量</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            当店では、マニュアルに沿った画一的な指導や手技はありません。採用は経験者対象のため、最低限の研修後すぐにデビュー可能です。
+          </p>
+        </article>
+
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="120">
+          <img src="assets/c3.png" class="h-20 w-auto object-contain" alt="インセンティブ制度" />
+          <h3 class="text-lg font-bold">高収入を狙える<br />インセンティブ制度</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            インセンティブ制度が充実！業務委託ではセッション報酬率や成果に応じて1日3万円以上稼ぐことも可能です。
+          </p>
+        </article>
+
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="0">
+          <img src="assets/c4.png" class="h-20 w-auto object-contain" alt="多彩なスキル習得" />
+          <h3 class="text-lg font-bold">パーソナル以外の<br />メニューも習得可能</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            整体・神経調整・アロマトリートメントなど多様なコンディショニング技術に触れ、専門領域の幅を広げることができます。
+          </p>
+        </article>
+
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="60">
+          <img src="assets/c5.png" class="h-20 w-auto object-contain" alt="熟練者から学べる" />
+          <h3 class="text-lg font-bold">熟練者から学べる環境</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            当店のスタッフは熟練者ばかり。代表は金融機関出身。今後独立をお考えの方、新たな知識や技術を習得したい方にもおすすめです。
+          </p>
+        </article>
+
+        <article class="hibiki-card rounded-2xl p-7 flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay="120">
+          <img src="assets/c6.png" class="h-20 w-auto object-contain" alt="キャリア機会" />
+          <h3 class="text-lg font-bold">事業拡大フェーズで<br />キャリア機会が豊富</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+            弊社事業は拡大傾向。店舗責任者やFCオーナーなど、長期的に会社と共に成長したいと思っていただける方に最適な環境です。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER / Independence Support -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="border-b-2 border-[#111111] pb-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        data-reveal>
+        <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl">CAREER</h2>
+        <p class="text-lg sm:text-2xl font-bold">
+          ジムオーナーとしてのキャリアを選べる <span class="text-[#ea3700]">独立支援制度</span>
+        </p>
+      </div>
+
+      <div class="py-10 space-y-5 max-w-4xl" data-reveal>
+        <h3 class="text-2xl sm:text-4xl font-black leading-snug">
+          あなたの <span class="bg-[#111111] text-white px-3 py-0.5">キャリアの最終地点</span> は、<br />
+          ここで終わりません
+        </h3>
+        <p class="text-sm sm:text-base leading-loose text-[#333333]">
+          HIBIKIでは、トレーナー・セラピストとしてのスキルを磨くだけでなく、将来的にFCオーナーとして独立できる制度を整えています。一人ひとりの夢やライフプランに寄り添い、技術・経営・集客まで一貫した支援で“自分のサロンを持つ”という未来を現実にします。<br />
+          「ゆくゆくは自分の店舗を持ちたい」「ビジネスオーナーになりたい」という熱い気持ちをお持ちの方もぜひご応募ください。
+        </p>
+      </div>
+
+      <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-10 mt-4" data-reveal>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 mb-8">
+          <h4 class="text-xl sm:text-2xl font-bold border-l-4 border-[#ea3700] pl-4 shrink-0">サポート内容</h4>
+          <p class="text-xs sm:text-sm text-[#444444]">
+            これまでHIBIKIが蓄積してきたノウハウをもとに独立を全面的にバックアップいたします。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+            <img src="assets/ca1.svg" class="w-full h-auto object-cover" alt="経営・マネジメント研修" />
+            <div class="p-6 space-y-3">
+              <h5 class="text-base sm:text-lg font-bold">経営・マネジメント研修</h5>
+              <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+                経営に必要な知識と実践力を体系的に学び、店舗運営の基礎を確実に身につけます。
+              </p>
+            </div>
+          </article>
+
+          <article class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+            <img src="assets/ca2.svg" class="w-full h-auto object-cover" alt="集客・マーケティング支援" />
+            <div class="p-6 space-y-3">
+              <h5 class="text-base sm:text-lg font-bold">集客・マーケティング支援</h5>
+              <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+                Web集客やリピート導線、SNS活用など安定した予約獲得のためのノウハウを提供します。
+              </p>
+            </div>
+          </article>
+
+          <article class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+            <img src="assets/ca3.svg" class="w-full h-auto object-cover" alt="技術・HPA指導力強化" />
+            <div class="p-6 space-y-3">
+              <h5 class="text-base sm:text-lg font-bold">技術・HPA®指導力強化</h5>
+              <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+                共鳴メソッド™の評価・設計・対話スキルを現場レベルで磨き、高い顧客満足を実現します。
+              </p>
+            </div>
+          </article>
+
+          <article class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+            <img src="assets/ca4.svg" class="w-full h-auto object-cover" alt="開業・店舗立ち上げ伴走" />
+            <div class="p-6 space-y-3">
+              <h5 class="text-base sm:text-lg font-bold">開業・運営伴走サポート</h5>
+              <p class="text-xs sm:text-sm leading-relaxed text-[#444444]">
+                物件選定から資金計画、オープン後の運営相談まで独立後も継続的にサポートします。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Representative Message -->
+  <section class="py-16 md:py-24 bg-white border-t border-black/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-6" data-reveal>
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 border-b-2 border-[#111111] pb-4">
+            <h2 class="hibiki-display text-4xl sm:text-5xl lg:text-6xl">MESSAGE</h2>
+            <p class="text-xl sm:text-2xl font-bold">代表メッセージ</p>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-black leading-snug">
+            人に寄り添い、「理解力」を磨きたい人へ。
+          </h3>
+          <div class="space-y-4 text-sm sm:text-base leading-loose text-[#333333]">
+            <p>
+              HIBIKIでは、トレーナー・セラピストを単なるスタッフではなく、お客様の人生に伴走する存在だと考えています。
+            </p>
+            <p>
+              現場を通して強く感じてきたのは、知識や技術だけでは人は変わらないということ。本質は、その人の体と心を理解し、最適な関わり方を設計する力にあります。そのために私たちは、「評価力・設計力・対話力」を徹底的に磨きます。大切なのは経験以上に、学び続ける姿勢と誠実さ、そして相手を理解しようとする覚悟です。
+            </p>
+            <p>
+              この仕事の価値は、「あなたがいてよかった」と言われる瞬間にあります。人の人生に関わることで、自分自身の人生も豊かになっていきます。HIBIKIは規模よりも本質的な成長を大切にする環境です。“誰かの人生に価値を届けたい”という想いを持つ方と、一緒に未来をつくっていきたいと考えています。共鳴できる仲間を、心からお待ちしています。
+            </p>
+          </div>
+          <p class="text-base sm:text-lg font-bold pt-2">HIBIKI代表　藤倉 翔吾</p>
+        </div>
+
+        <div class="lg:col-span-6" data-reveal="right" data-reveal-delay="120">
+          <div class="overflow-hidden rounded-2xl border border-black/10 shadow-lg">
+            <img src="assets/r1.svg" class="w-full h-auto object-cover" alt="HIBIKI代表からのメッセージ" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideal Candidate -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8" data-reveal>
+      <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-12 border border-black/10">
+        <h2 class="text-xl sm:text-3xl font-black text-center mb-10">HIBIKIが求める人物像</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 overflow-hidden rounded-xl shadow-md">
+            <img src="assets/improve.png" class="w-full h-auto object-cover" alt="HIBIKIが求める人物像" />
+          </div>
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <span class="hibiki-display text-4xl sm:text-5xl">STAFF</span>
+              <span class="text-lg sm:text-2xl font-bold ml-3">スタッフ紹介</span>
+            </div>
+            <p class="text-sm sm:text-base leading-loose text-[#333333]">
+              HIBIKIは、現場裁量と成長機会が両立する環境です。<br />
+              知識・技術を武器に挑戦したい方、お客様に真摯に向き合える方、仲間と学び合い高め合える方を歓迎します。<br />
+              まずはカジュアル面談や店舗見学からでも構いませんので、お気軽にお問い合わせください。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Break -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8" data-reveal>
+    <div class="overflow-hidden rounded-2xl shadow-lg">
+      <img src="assets/img1.svg" class="w-full h-auto object-cover" alt="HIBIKI コンディショニング" />
+    </div>
   </div>
 
-  <!-- about -->
-  <section class="md:p-20 p-10">
-    <div class="grid grid-cols-1-col lg:grid-cols-2 items-start gap-3">
-      <div>
-        <div class="flex flex-col md:flex-row items-baseline border-b gap-3 border-black mx-auto">
-          <h1 class="xl:text-7xl md:text-[60px] text-[30px] font-bold">
-            ABOUT US
-          </h1>
-          <p class="xl:text-[30px] md:text-[24px] text-[20px] font-bold">
-            HIBIKIとは
-          </p>
-        </div>
-        <p class="md:text-[30px] text-[24px] font-bold tracking-widest py-10">
-          身体の悩みに、<br />
-          トレーニングだけで終わらせない。<br />
-          <span class="text-[#EA3700]">トータルボディコンディショニング。</span>
-        </p>
-        <p class="md:text-[15px] text-[12px] font-normal">
-          HIBIKIは、神奈川を中心に“トータルボディコンディショニング”を提供するパーソナルジムです。パーソナルトレーニングを軸に、整体・アロマ・フェイシャル等を組み合わせ、肩こりや腰痛の改善からダイエット、ボディメイクまで一人ひとりに最適化いたします。
-          経験豊富なトレーナーがカウンセリング〜設計〜継続支援まで伴走し、「身体のことで悩んだらHIBIKI」と想起される品質を追求。ペアトレーニングやオンライン対応もあり、現場で学びながら成長できる環境です。
-        </p>
-      </div>
-      <img src="assets/r1.svg" class="w-full max-w-full h-150" alt="" />
-    </div>
-  </section>
-
-  <!-- cartoon -->
-  <section class="md:p-20 p-10 bg-[#F4F4F4]">
-    <h1 class="md:text-[30px] text-[24px] font-bold text-center mb-10">
-      HIBIKIで働く
-      <span class="md:text-[40px] text-[30px] text-[#EA3700]">6</span>つの魅力
-    </h1>
-    <div
-      class="max-w-275 mx-auto w-full grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-3 md:grid-cols-3 md:grid-rows-2 gap-16">
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c1.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold">働き方を選べる</h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          社員/業務委託/アルバイト・パートなど働き方多数！自分のライフスタイルに合った働き方を選ぶことができます。
-        </p>
-      </div>
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c2.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold text-center">
-          マニュアルに縛られない<br />
-          現場裁量
-        </h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          当店では、マニュアルに沿ったトレーニング手法や施術の手技はありません。採用は経験者対象のため、最低限の研修後すぐにデビュー可能です。
-        </p>
-      </div>
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c3.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold text-center">
-          高収入を狙える<br />
-          インセンティブ制度
-        </h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          インセンティブ制度が多数！<br />
-          業務委託だと1日3万円以上稼ぐことも可能です。
-        </p>
-      </div>
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c4.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold text-center">
-          パーソナルトレーニング以外の<br />
-          メニューも習得可能
-        </h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          社員/業務委託/アルバイト・パートなど働き方多数！自分のライフスタイルに合った働き方を選ぶことができます。
-        </p>
-      </div>
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c1.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold">
-          熟練者から学べる環境
-        </h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          当店のスタッフは熟練者ばかり。代表は金融機関出身。今後独立をお考えの方、新たな知識や技術を習得したい方にもおすすめ。
-        </p>
-      </div>
-      <div class="flex flex-col justify-center items-center gap-3">
-        <img src="assets/c1.png" alt="" />
-        <h2 class="md:text-[20px] text-[16px] font-bold text-center">
-          事業拡大フェーズで<br />
-          キャリア機会が豊富
-        </h2>
-        <p class="md:text-[15px] text-[12px] font-bold">
-          弊社事業は拡大傾向。<br />
-          長期的に会社と共に成長したいと思っていただける方にもおすすめ。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- career -->
-  <section class="md:p-20 p-10">
-    <div class="max-w-300 w-full mx-auto">
-      <div class="border-b border-black py-2 flex md:flex-row flex-col items-start gap-3 md:gap-10 md:items-center">
-        <h1 class="md:text-[85px] text-[45px] font-bold">CAREER</h1>
-        <p class="md:text-[32px] text-[20px] font-bold">
-          ジムオーナーとしてのキャリアを選べる
-          <br />
-          <span class="text-[#EA3700]">独立支援制度</span>
-        </p>
-      </div>
-      <p class="md:text-[45px] text-[24px] font-bold my-10 tracking-[5%]">
-        あなたの
-        <span class="text-white bg-black px-3">キャリアの最終地点</span>は、<br />
-        ここで終わりません
-      </p>
-      <p class="md:text-[15px] text-[12px] font-normal">
-        HIBIKIでは、トレーナー・セラピストとしてのスキルを磨くだけでなく、将来的にFCオーナーとして独立できる制度を整えています。<br />
-        一人ひとりの夢やライフプランに寄り添い、技術・経営・集客まで一貫した支援で“自分のサロンを持つ”という未来を現実にします。<br /><br />
-
-        「ゆくゆくは自分の店舗を持ちたい」「ビジネスオーナーになりたい」という熱い気持ちをお持ちの方もぜひご応募ください。
-      </p>
-    </div>
-    <div class="bg-[#F4F4F4] my-10 p-10">
-      <div class="flex justify-start items-center gap-10">
-        <p class="md:text-[30px] text-[24px] font-bold border-l-4 pl-4 border-black">
-          サポート内容
-        </p>
-        <p class="md:text-[15px] text-[12px] font-normal">
-          これまでHIBIKIが蓄積してきたノウハウをもとに独立を全面的にバックアップいたします。
-        </p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-10 gap-3 sm:gap-10">
-        <div class="bg-white">
-          <img src="assets/ca1.svg" class="w-full" alt="" />
-          <div class="p-8 flex flex-col gap-8">
-            <p class="md:text-[20px] text-[16px] font-bold">
-              経営・マネジメント研修
-            </p>
-            <p class="md:text-[15px] text-[12px] font-bold">
-              経営に必要な知識と実践力を体系的に学び、店舗運営の基礎を確実に身につけます。
-            </p>
-          </div>
-        </div>
-        <div class="bg-white">
-          <img src="assets/ca2.svg" class="w-full" alt="" />
-          <div class="p-8 flex flex-col gap-8">
-            <p class="md:text-[20px] text-[16px] font-bold">
-              経営・マネジメント研修
-            </p>
-            <p class="md:text-[15px] text-[12px] font-bold">
-              経営に必要な知識と実践力を体系的に学び、店舗運営の基礎を確実に身につけます。
-            </p>
-          </div>
-        </div>
-        <div class="bg-white">
-          <img src="assets/ca3.svg" class="w-full" alt="" />
-          <div class="p-8 flex flex-col gap-8">
-            <p class="md:text-[20px] text-[16px] font-bold">
-              経営・マネジメント研修
-            </p>
-            <p class="md:text-[15px] text-[12px] font-bold">
-              経営に必要な知識と実践力を体系的に学び、店舗運営の基礎を確実に身につけます。
-            </p>
-          </div>
-        </div>
-        <div class="bg-white">
-          <img src="assets/ca4.svg" class="w-full" alt="" />
-          <div class="p-8 flex flex-col gap-8">
-            <p class="md:text-[20px] text-[16px] font-bold">
-              経営・マネジメント研修
-            </p>
-            <p class="md:text-[15px] text-[12px] font-bold">
-              経営に必要な知識と実践力を体系的に学び、店舗運営の基礎を確実に身につけます。
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- messageeee -->
-  <section class="md:p-20 p-10">
-    <div class="border-t border-black max-w-300 w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-3 py-15">
-      <div>
-        <div class="flex flex-col md:flex-row items-baseline gap-3">
-          <h1 class="xl:text-7xl md:text-[60px] text-[30px] font-bold">
-            MESSAGE
-          </h1>
-          <p class="xl:text-[30px] md:text-[24px] text-[20px] font-bold">
-            代表メッセージ
-          </p>
-        </div>
-        <p class="md:text-[30px] text-[24px] font-bold tracking-widest mb-10 mt-20">
-          人に寄り添い、「理解力」を磨きたい人へ。
-        </p>
-        <p class="md:text-[15px] text-[12px] font-normal">
-          HIBIKIでは、トレーナー・セラピストを単なるスタッフではなく、お客様の人生に伴走する存在だと考えています。<br /><br />
-
-          現場を通して強く感じてきたのは、知識や技術だけでは人は変わらないということ。本質は、その人の体と心を理解し、最適な関わり方を設計する力にあります。
-          そのために私たちは、「評価力・設計力・対話力」を徹底的に磨きます。大切なのは経験以上に、学び続ける姿勢と誠実さ、そして相手を理解しようとする覚悟です。<br /><br />
-
-          この仕事の価値は、「あなたがいてよかった」と言われる瞬間にあります。人の人生に関わることで、自分自身の人生も豊かになっていきます。<br />
-          HIBIKIは規模よりも本質的な成長を大切にする環境です。 
-          “誰かの人生に価値を届けたい”という想いを持つ方と、一緒に未来をつくっていきたいと考えています。<br />
-
-          共鳴できる仲間を、心からお待ちしています。
-        </p>
-        <p class="md:text-[18px] text-[14px] font-bold">
-          HIBIKI代表　藤倉 翔吾
-        </p>
-      </div>
-      <img src="assets/r1.svg" class="w-full max-w-full h-150" alt="" />
-    </div>
-  </section>
-
-  <!-- hibiki -->
-  <section class="md:p-20 p-10">
-    <div class="bg-[#F4F4F4] p-5 max-w-300 w-full mx-auto">
-      <h1 class="md:text-[30px] text-[20px] font-bold text-center py-10">
-        HIBIKIが求める人物像
-      </h1>
-      <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-5">
-        <img src="assets/improve.png" class="w-full max-w-full" alt="" />
-
-        <div class="">
-          <span class="md:text-[85px] text-[35px] font-bold">STAFF</span>
-          <span class="font-bold text-[24px] md:text-[30px]">スタッフ紹介</span>
-          <p class="text-[12px] md:text-[16px] font-normal leading-relaxed">
-            HIBIKIは、現場裁量と成長機会が両立する環境です。<br />
-            知識・技術を武器に挑戦したい方、お客様に真摯に向き合える方、仲間と学び合い高め合える方を歓迎します。<br />
-            まずはカジュアル面談や店舗見学からでも構いませんので、お気軽にお問い合わせください。
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <img src="assets/img1.svg" class="py-5" alt="" />
-
-  <!-- job -->
-  <section class="md:p-24 p-10">
-    <h1 class="md:text-[85px] text-[35px] font-bold text-center">
-      Job Requirements
-    </h1>
-    <p class="md:text-[30px] text-[20px] font-bold text-center">募集要項</p>
-    <div class="max-w-300 w-full mx-auto border border-black mt-20">
-      <!-- Tabs -->
-      <div class="grid grid-cols-2 border-b border-black gap-2">
-        <button class="bg-black text-white md:text-[20px] text-[16px] font-bold py-3 border-r border-black">
-          パーソナルトレーナー
-        </button>
-
-        <button class="bg-white text-black md:text-[20px] text-[16px] font-bold py-3">
-          アロマセラピスト
-        </button>
+  <!-- Job Requirements (Interactive Tabs) -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-12" data-reveal>
+        <span class="hibiki-eyebrow justify-center">OPEN POSITIONS</span>
+        <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl mt-1">Job Requirements</h2>
+        <p class="text-lg sm:text-2xl font-bold mt-2">募集要項</p>
       </div>
 
-      <div class="px-8 py-8">
-        <!-- Heading -->
-        <h2 class="text-3xl font-bold text-black mb-10">
-          パーソナルトレーナー
-        </h2>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr] border-b border-black">
-          <div class="py-6">
-            <div class="font-bold md:text-[20px] text-[16px]">業務内容</div>
-            <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-7">
-            ・パーソナルトレーニング指導業務<br />
-            ・ジム運営業務
-          </div>
-        </div>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr] border-b border-black">
-          <div class="py-6">
-            <div class="font-bold md:text-[20px] text-[16px]">業務形態</div>
-            <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-7">
-            ■契約社員 <br />■業務委託契約 <br />■アルバイト/パート<br />
-            ※正社員登用あり
-          </div>
-        </div>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr] border-b border-black">
-          <div class="py-6 flex items-center">
-            <div>
-              <div class="font-bold md:text-[20px] text-[16px]">勤務地</div>
-              <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-            </div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-8">
-            ★2025年募集店舗は神奈川県を中心に募集中です！<br /><br />
-
-            ■横浜駅西口店<br />
-            〒220-0004 神奈川県横浜市西区北幸2丁目〇〇ビル3階<br /><br />
-
-            ■新横浜店<br />
-            〒222-0033 神奈川県横浜市港北区新横浜〇〇ビル2階<br /><br />
-
-            ■センター北店<br />
-            〒224-0021 神奈川県横浜市都筑区〇〇ビル4階<br /><br />
-
-            ■パーソナルトレーニング八王子店 募集開始<br />
-            〒192-0084 東京都八王子市東町〇〇ビル2階
-          </div>
-        </div>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr] border-b border-black">
-          <div class="py-6">
-            <div class="font-bold md:text-[20px] text-[16px]">
-              勤務時間・休日時間
-            </div>
-            <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-8">
-            【正社員からの例】<br />
-            ■勤務時間<br />
-            平日は早番・中番・遅番あり<br /><br />
-
-            【平日早番】9：00～18：00（60分休憩シフト制）<br />
-            【平日遅番】13：00～22：00（60分休憩シフト制）
-          </div>
-        </div>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr] border-b border-black">
-          <div class="py-6">
-            <div class="font-bold md:text-[20px] text-[16px]">給与</div>
-            <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-8">
-            ■契約社員<br />
-            月収23万円〜35万円（固定インセンティブ）<br />
-            ※実績により変動<br /><br />
-
-            ■業務委託契約<br />
-            セッション報酬率23.5%〜40.0%<br />
-            インセンティブ有り<br /><br />
-
-            ■正社員<br />
-            月収30万円〜45万円
-          </div>
-        </div>
-
-        <!-- Row -->
-        <div class="grid grid-cols-[180px_1fr]">
-          <div class="py-6">
-            <div class="font-bold md:text-[20px] text-[16px]">福利厚生</div>
-            <div class="w-16 h-px bg-[#ff7a45] mt-4"></div>
-          </div>
-
-          <div class="py-6 md:text-[16px] text-[12px] leading-8">
-            ■交通費支給あり<br />
-            ■社会保険完備<br />
-            ■制服貸与<br />
-            ■資格取得支援制度<br />
-            ■研修制度<br />
-            ■副業可能<br />
-            ■社員割引制度<br />
-            ■育児休暇制度
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- contact -->
-  <section>
-    <div class="bg-cover bg-center w-full max-w-full" style="
-          background-image:
-            linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-            url(&quot;./assets/f.svg&quot;);
-        ">
-      >
-      <div class="flex flex-col justify-center gap-6 items-center md:p-16 p-7">
-        <h1 class="md:text-[85px] text-[35px] text-white font-bold">
-          CONTACT
-        </h1>
-        <h2 class="text-white md:text-[38px] text-[25px] font-bold border-4 border-white p-4">
-          無料体験予約受付中！
-        </h2>
-        <p class="text-white md:text-[26px] text-[20px] font-bold">
-          ご予約はLINEまたはお問い合わせフォームより受け付けています。
-        </p>
-
-        <div class="flex flex-col md:flex-row justify-center items-center gap-8">
-          <button class="flex justify-center items-center gap-4 rounded-full bg-[#4CC764] p-5">
-            <img src="assets/sticky1.png" alt="" />
-            <p class="text-white md:text-[20px] text-[14px] font-normal">
-              LINEから無料体験予約する
-            </p>
+      <div class="rounded-2xl border-2 border-[#111111] overflow-hidden bg-white shadow-lg" data-reveal>
+        <!-- Interactive Tabs -->
+        <div class="grid grid-cols-2 border-b-2 border-[#111111]" role="tablist" aria-label="募集職種">
+          <button type="button" role="tab" aria-selected="true" data-tab-target="trainer"
+            class="bg-black text-white text-sm sm:text-lg font-bold py-4 border-r border-[#111111] transition-colors cursor-pointer">
+            パーソナルトレーナー
           </button>
-          <button class="flex justify-center items-center gap-4 rounded-full bg-[#EA3700] p-5">
-            <img src="assets/sticky2.png" alt="" />
-            <p class="text-white md:text-[20px] text-[14px] font-normal">
-              フォームから予約する
-            </p>
+          <button type="button" role="tab" aria-selected="false" data-tab-target="therapist"
+            class="bg-white text-black text-sm sm:text-lg font-bold py-4 hover:bg-[#f6f5f2] transition-colors cursor-pointer">
+            アロマセラピスト
           </button>
         </div>
+
+        <!-- Panel 1: Personal Trainer -->
+        <div data-tab-panel="trainer" role="tabpanel" class="p-6 sm:p-10">
+          <h3 class="text-2xl sm:text-3xl font-black mb-8">パーソナルトレーナー</h3>
+          <dl class="divide-y divide-black/15">
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                業務内容
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ・パーソナルトレーニング指導業務<br />
+                ・ジム運営業務
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                雇用形態
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ■契約社員<br />
+                ■業務委託契約<br />
+                ■アルバイト／パート<br />
+                ※正社員登用あり
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                勤務地
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333] space-y-2">
+                <p class="font-bold text-[#ea3700]">★神奈川県を中心に積極募集中！</p>
+                <p>■保土ヶ谷店・南林間店・中山店 各店舗</p>
+                <p>■横浜駅西口／新横浜／センター北／八王子エリア（展開・募集エリア）</p>
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                勤務時間・休日
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                【正社員からの例】<br />
+                平日は早番・中番・遅番あり<br />
+                【平日早番】9:00〜18:00（60分休憩シフト制）<br />
+                【平日遅番】13:00〜22:00（60分休憩シフト制）
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                給与
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333] space-y-3">
+                <div><strong>■契約社員：</strong>月収23万円〜35万円（固定＋インセンティブ）※実績により変動</div>
+                <div><strong>■業務委託契約：</strong>セッション報酬率23.5%〜40.0%・インセンティブ有り</div>
+                <div><strong>■正社員：</strong>月収30万円〜45万円</div>
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                福利厚生
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ■交通費支給あり　■社会保険完備　■制服貸与<br />
+                ■資格取得支援制度　■研修制度　■副業可能<br />
+                ■社員割引制度　■育児休暇制度
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Panel 2: Aroma Therapist -->
+        <div data-tab-panel="therapist" role="tabpanel" class="hidden p-6 sm:p-10">
+          <h3 class="text-2xl sm:text-3xl font-black mb-8">アロマセラピスト</h3>
+          <dl class="divide-y divide-black/15">
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                業務内容
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ・アロマボディ／アロマフェイシャルトリートメント施術<br />
+                ・リフレクソロジー／腸活アロマ＆ヒートマット施術<br />
+                ・カウンセリングおよびサロン運営業務
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                雇用形態
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ■契約社員　■業務委託契約　■アルバイト／パート<br />
+                ※正社員登用あり
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                勤務地
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                ■保土ヶ谷店・南林間店・中山店 各店舗<br />
+                ※ご希望の勤務地は面接時にご相談ください。
+              </dd>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 py-5 gap-3">
+              <dt class="sm:col-span-4 font-bold text-base sm:text-lg">
+                勤務時間・待遇
+                <span class="block w-12 h-0.5 bg-[#ea3700] mt-2"></span>
+              </dt>
+              <dd class="sm:col-span-8 text-sm leading-loose text-[#333333]">
+                9:00〜22:00 の間でシフト制（業務委託は勤務時間相談可）<br />
+                インセンティブ制度・研修制度・資格取得支援・社員割引制度あり
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bg-[#f6f5f2] px-6 sm:px-10 py-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm font-medium text-[#444444]">カジュアル面談・店舗見学も随時受付中です。</p>
+          <a href="./contact.html#contact-form" class="hibiki-pill-btn hibiki-pill-btn--accent">
+            <span>応募・面談を申し込む</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- footer -->
-  <footer class="bg-black text-white md:p-20 p-10">
-    <div
-      class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[150px_200px_200px_200px_200px] gap-5 items-start border-b border-white pb-5 mb-6">
-      <h3 class="md:text-[24px] text-[18px] font-bold">HOME</h3>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">ABOUT HIBIKI</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　HIBIKIについて<br />
-          ー　お客様の声<br />
-          ー　メニュー<br />
-          ー　ご利用の流れ・FAQ<br />
-          ー　スタッフ紹介<br />
-          ー　採用情報
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">SHOP LIST</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　保土ヶ谷店 <br />
-          ー　南林間店<br />
-          ー　中山店
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　オーナーブログ<br />
-          ー　スタッフブログ<br />
-          ー　お知らせ
-        </p>
-      </div>
-      <div class="flex flex-col md:justify-center md:items-center gap-5">
-        <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-        <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-          ー　お問い合わせ<br />
-          ー　個人情報保護方針
-        </p>
+  <!-- Contact CTA Banner -->
+  <section class="relative bg-cover bg-center text-white"
+    style="background-image: linear-gradient(rgba(12, 12, 12, 0.72), rgba(12, 12, 12, 0.78)), url('./assets/f.svg');">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 md:py-24 flex flex-col items-center text-center gap-6" data-reveal>
+      <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl">CONTACT</h2>
+      <p class="text-xl sm:text-3xl font-black border-2 border-white px-6 py-3">無料体験予約受付中！</p>
+      <p class="text-sm sm:text-xl font-medium text-white/90">ご予約はLINEまたはお問い合わせフォームより受け付けています。</p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2 w-full sm:w-auto">
+        <a href="./contact.html#line-contact" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 rounded-full bg-[#4CC764] hover:bg-[#3ab352] px-8 py-4 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+          <img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="" /><span>LINEから無料体験予約する</span>
+        </a>
+        <a href="./contact.html#contact-form" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 rounded-full bg-[#EA3700] hover:bg-[#c92d00] px-8 py-4 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+          <img src="assets/sticky2.png" class="w-6 h-6 object-contain" alt="" /><span>フォームから予約する</span>
+        </a>
       </div>
     </div>
-    <div class="flex flex-col md:flex-row justify-between md:gap-16 gap-7 items-center p-4">
-      <div class="flex md:flex-row flex-col justify-center md:gap-20 gap-7 items-center">
-        <div class="flex flex-col">
-          <img src="assets/f-logo.svg" alt="" />
-          <p class="font-normal md:text-[20px] text-[15px] md:text-left text-center">
-            Private Gym & Salon
-          </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b0b0b] text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 border-b border-white/15 pb-12 mb-10">
+        <div><a href="./index.html" class="font-display text-lg font-bold hover:text-[#ea3700]">HOME</a></div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">ABOUT HIBIKI</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html" class="hover:text-white">ー HIBIKIについて</a></li>
+            <li><a href="./index.html#voice" class="hover:text-white">ー お客様の声</a></li>
+            <li><a href="./menu.html" class="hover:text-white">ー メニュー</a></li>
+            <li><a href="./flow.html" class="hover:text-white">ー ご利用の流れ・FAQ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフ紹介</a></li>
+            <li><a href="./recruit.html" class="hover:text-white">ー 採用情報</a></li>
+          </ul>
         </div>
-        <p class="md:text-[18px] text-[14px] font-normal">
-          【営業時間】9:00〜22:00<br />
-          【営業日】月曜〜日曜（不定休）
-        </p>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">SHOP LIST</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./index.html#store-hodogaya" class="hover:text-white">ー 保土ヶ谷店</a></li>
+            <li><a href="./index.html#store-minamirinkan" class="hover:text-white">ー 南林間店</a></li>
+            <li><a href="./index.html#store-nakayama" class="hover:text-white">ー 中山店</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">BLOG / NEWS</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html#message" class="hover:text-white">ー 代表メッセージ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフブログ</a></li>
+            <li><a href="./index.html#news" class="hover:text-white">ー お知らせ</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">CONTACT / LEGAL</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./contact.html" class="hover:text-white">ー お問い合わせ</a></li>
+            <li><a href="./privacy.html" class="hover:text-white">ー 個人情報保護方針</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="flex justify-center items-center gap-5">
-        <img src="assets/y.png" alt="" />
-        <img src="assets/fab.png" alt="" />
-        <img src="assets/sticky1.png" alt="" />
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-12">
+          <div class="text-center sm:text-left">
+            <img src="assets/f-logo.svg" class="h-9 w-auto mx-auto sm:mx-0" alt="HIBIKI" />
+            <p class="font-display text-xs tracking-widest text-white/70 mt-1.5">Private Gym &amp; Salon</p>
+          </div>
+          <p class="text-xs sm:text-sm text-white/80 leading-relaxed text-center sm:text-left">【営業時間】9:00〜22:00<br />【営業日】月曜〜日曜（不定休）</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="./index.html#video" aria-label="YouTube"><img src="assets/y.png" class="w-8 h-8 object-contain" alt="YouTube" /></a>
+          <a href="./about.html" aria-label="Facebook"><img src="assets/fab.png" class="w-8 h-8 object-contain" alt="Facebook" /></a>
+          <a href="./contact.html#line-contact" aria-label="LINE"><img src="assets/sticky1.png" class="w-8 h-8 object-contain" alt="LINE" /></a>
+        </div>
       </div>
+      <p class="text-xs text-white/50 mt-8 text-center md:text-left">© 2026 HIBIKI</p>
     </div>
-    <p class="text-[14px] md:text-[18px] font-normal mt-4 md:text-left text-center">
-      ©️ 2026 HIBIKI
-    </p>
   </footer>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-      const menuBtn = document.getElementById("menuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      const hamburgerIcon = document.getElementById("hamburgerIcon");
-      const closeIcon = document.getElementById("closeIcon");
-
-      menuBtn.addEventListener("click", () => {
-
-        mobileMenu.classList.toggle("translate-x-full");
-
-        hamburgerIcon.classList.toggle("hidden");
-        closeIcon.classList.toggle("hidden");
-
-        document.body.classList.toggle("overflow-hidden");
-
-      });
-
-    });
-    const shopToggle = document.getElementById("shopToggle");
-    const shopSubmenu = document.getElementById("shopSubmenu");
-    const shopIcon = document.getElementById("shopIcon");
-
-    if (shopToggle) {
-      shopToggle.addEventListener("click", () => {
-
-        shopSubmenu.classList.toggle("hidden");
-
-        if (shopSubmenu.classList.contains("hidden")) {
-          shopIcon.textContent = "+";
-        } else {
-          shopIcon.textContent = "−";
-        }
-
-      });
-    }
-  </script>
+  <button id="backToTop" type="button" class="hibiki-back-top" aria-label="ページ上部へ戻る">↑</button>
+  <script src="./src/js/main.js" defer></script>
 </body>
 
 </html>

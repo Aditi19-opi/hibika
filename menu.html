@@ -1,1547 +1,728 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>menu</title>
-    <link rel="stylesheet" href="./dist/output.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メニュー・料金｜HIBIKI Private Gym &amp; Salon</title>
+  <meta name="description"
+    content="ボディメイクプログラム、パーソナルトレーニング、整体、アロマボディ、アロマフェイシャル、リフレクソロジー、腸活アロマ＆ヒートマットのメニューと料金一覧。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
 </head>
 
-<body class="mx-auto">
-    <header class="px-5 py-2 relative z-50">
-        <nav class="flex justify-between items-center">
-            <img src="assets/logo.svg" class="lg:w-auto w-[40%]" alt="" />
+<body class="bg-white text-[#111111] antialiased">
+  <div id="scrollProgress" class="hibiki-progress-bar" aria-hidden="true"></div>
 
-            <!-- Desktop Menu -->
-            <div class="lg:flex justify-center gap-8 text-[16px] font-normal hidden">
-                <a href="/">HIBIKIについて</a>
-                <a href="/">店舗一覧 +</a>
-                <a href="/">メニュー</a>
-                <a href="/">お客様の声</a>
-                <a href="/">スタッフ紹介</a>
-                <a href="/">ブログ</a>
-                <a href="/">採用情報</a>
-            </div>
-
-            <!-- Mobile Icons -->
-            <div class="lg:hidden flex justify-center items-center gap-3">
-                <img src="assets/sticky1.png" alt="" />
-                <img src="assets/sticky2.0.png" alt="" />
-
-                <!-- Hamburger -->
-                <button id="menuBtn" class="relative w-8 h-8">
-                    <img id="hamburgerIcon" src="assets/bar.svg" class="absolute inset-0" alt="" />
-
-                    <span id="closeIcon" class="hidden absolute inset-0 text-3xl leading-none">
-                        ✕
-                    </span>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Mobile Menu Overlay -->
-        <div id="mobileMenu"
-            class="fixed left-0 right-0 top-15.5 bottom-0 bg-black/95 text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
-
-            <div class="px-10">
-                <!-- Menu Items -->
-                <div class="mt-8 space-y-6">
-
-                    <a href="/" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">HOME <span
-                                    class="text-xs">ホーム</span> </p>
-                        </div>
-                    </a>
-
-                    <a href="/about.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">ABOUT HIBIKI <span
-                                    class="text-xs ">HIBIKIについて</span> </p>
-
-                        </div>
-                    </a>
-
-                    <!-- Shop List -->
-                    <div>
-                        <button id="shopToggle" class="flex items-center justify-between w-full">
-                            <div class="flex items-center gap-2">
-                                <p class="text-[24px] font-semibold tracking-wider uppercase text-left">
-                                    SHOP LIST <span class="text-xs">店舗一覧</span>
-                                </p>
-                            </div>
-
-                            <span id="shopIcon" class="text-3xl">+</span>
-                        </button>
-
-                        <div id="shopSubmenu" class="hidden mt-5 ml-6 space-y-4 text-[15px] font-medium">
-                            <a href="#" class="block">ー　保土ヶ谷店</a>
-                            <a href="#" class="block">ー　南林間店</a>
-                            <a href="#" class="block">ー　中山店</a>
-                        </div>
-                    </div>
-
-                    <a href="/flow.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">FLOW <span
-                                    class="text-xs">ご利用の流れ</span> </p>
-
-                        </div>
-                    </a>
-
-                    <a href="/privacy.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">VOICE <span
-                                    class="text-xs">お客様の声</span> </p>
-
-                        </div>
-                    </a>
-
-                    <a href="/staff.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">STAFF <span
-                                    class="text-xs">スタッフ紹介</span></p>
-
-                        </div>
-                    </a>
-
-                    <a href="/menu.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">BLOG <span
-                                    class="text-xs">スタッフブログ</span></p>
-
-                        </div>
-                    </a>
-
-                    <a href="/contact.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">NEWS <span
-                                    class="text-xs">お知らせ</span></p>
-
-                        </div>
-                    </a>
-
-                    <a href="/recruit.html" class="block">
-                        <div class="flex items-center gap-2">
-                            <p class="text-[24px] font-semibold tracking-wider uppercase">RECRUIT <span
-                                    class="text-xs">採用情報</span></p>
-
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Bottom Buttons -->
-                <div class="mt-10 space-y-5">
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <a href="#"
-                            class="bg-[#4CC764] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-                            <img src="assets/sticky1.png" class="w-6" alt="">
-                            LINEで簡単予約
-                        </a>
-
-                        <a href="#"
-                            class="bg-[#ff4a00] flex items-center justify-center gap-2 p-2 rounded text-white font-semibold text-[13px]">
-                            <img src="assets/sticky2.png" class="w-6" alt="">
-                            お問い合わせ
-                        </a>
-                    </div>
-
-                    <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-4">
-                            <a href="#">
-                                <img src="assets/y.png" class="w-10" alt="">
-                            </a>
-
-                            <a href="#">
-                                <img src="assets/fab.png" class="w-10" alt="">
-                            </a>
-
-                            <a href="#">
-                                <img src="assets/sticky1.png" class="w-10" alt="">
-                            </a>
-                        </div>
-
-                        <span class="text-sm text-gray-400">
-                            © 2026 HIBIKI
-                        </span>
-                    </div>
-                </div>
-
-            </div>
+  <!-- Header -->
+  <header class="hibiki-header">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex justify-between items-center gap-6" aria-label="メインナビゲーション">
+      <a href="./index.html" class="shrink-0 flex items-center" aria-label="HIBIKI ホーム">
+        <img src="assets/logo.svg" class="h-8 sm:h-9 w-auto" alt="HIBIKI Private Gym &amp; Salon" />
+      </a>
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="./about.html" data-nav-page="about.html" class="hibiki-nav-link">HIBIKIについて</a>
+        <div class="relative">
+          <button id="desktopShopToggle" type="button" aria-expanded="false" aria-controls="desktopShopMenu" class="hibiki-nav-link cursor-pointer">
+            <span>店舗一覧</span><span class="text-xs font-bold text-[#ea3700]">+</span>
+          </button>
+          <div id="desktopShopMenu" class="hidden absolute left-0 top-full mt-3 w-52 rounded-xl border border-black/10 bg-white p-2 shadow-xl z-50">
+            <a href="./index.html#location" class="block rounded-lg px-3.5 py-2.5 text-sm font-medium hover:bg-[#f6f5f2] hover:text-[#ea3700]">全店舗一覧</a>
+            <a href="./index.html#store-hodogaya" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 保土ヶ谷店</a>
+            <a href="./index.html#store-minamirinkan" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 南林間店</a>
+            <a href="./index.html#store-nakayama" class="block rounded-lg px-3.5 py-2.5 text-sm hover:bg-[#f6f5f2] hover:text-[#ea3700]">ー 中山店</a>
+          </div>
         </div>
-    </header>
-
-    <!-- hero -->
-    <section>
-        <div class="p-10 md:p-20 border-b border-black">
-            <h1 class="lg:mt-16 md:text-[70px] text-[40px] font-bold md:leading-14 leading-7.5">
-                MENU<br />
-                <span class="text-[17px] md:text-[20px]">メニュー・料金</span>
-            </h1>
-        </div>
-        <div class="hidden lg:flex flex-col fixed right-0 top-57.75 gap-3">
-            <div class="flex flex-col gap-2 bg-[#4CC764] rounded w-[6.5%] min-w-17.5 items-center py-4">
-                <img src="assets/sticky1.png" class="w-auto" alt="" />
-                <div class="flex text-white font-bold md:text-[18px] text-[16px] items-start">
-                    <span class="tracking-[28%] [writing-mode:vertical-rl] [text-orientation:upright]">簡単予約</span>
-                    <span class="-mt-1 [writing-mode:vertical-rl] [text-orientation:upright]">LINEから</span>
-                </div>
+        <a href="./menu.html" data-nav-page="menu.html" class="hibiki-nav-link">メニュー</a>
+        <a href="./flow.html" data-nav-page="flow.html" class="hibiki-nav-link">ご利用の流れ</a>
+        <a href="./index.html#voice" class="hibiki-nav-link">お客様の声</a>
+        <a href="./staff.html" data-nav-page="staff.html" class="hibiki-nav-link">スタッフブログ</a>
+        <a href="./recruit.html" data-nav-page="recruit.html" class="hibiki-nav-link">採用情報</a>
+        <a href="./contact.html" class="ml-2 inline-flex items-center gap-2 rounded-full bg-[#ea3700] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#c92d00] transition-all">無料体験予約</a>
+      </div>
+      <div class="lg:hidden flex items-center gap-3">
+        <a href="./contact.html#line-contact" aria-label="LINEで簡単予約" class="inline-flex items-center justify-center rounded-lg bg-[#4CC764]/15 p-1.5"><img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="LINE予約" /></a>
+        <a href="./contact.html#contact-form" aria-label="お問い合わせフォーム" class="inline-flex items-center justify-center rounded-lg bg-[#EA3700]/15 p-1.5"><img src="assets/sticky2.0.png" class="w-6 h-6 object-contain" alt="お問い合わせ" /></a>
+        <button id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu" class="relative w-9 h-9 flex items-center justify-center rounded-lg border border-black/15">
+          <img id="hamburgerIcon" src="assets/bar.svg" class="w-5 h-5" alt="" />
+          <span id="closeIcon" class="hidden text-xl font-bold leading-none">✕</span>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" aria-hidden="true" class="fixed left-0 right-0 top-[61px] bottom-0 bg-[#0d0d0d]/95 backdrop-blur-md text-white z-40 translate-x-full transition-transform duration-300 overflow-y-auto">
+      <div class="px-8 py-8 max-w-lg mx-auto">
+        <div class="space-y-5">
+          <a href="./index.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">HOME <span class="text-xs font-normal text-white/60 ml-2">ホーム</span></p></a>
+          <a href="./about.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">ABOUT HIBIKI <span class="text-xs font-normal text-white/60 ml-2">HIBIKIについて</span></p></a>
+          <div class="border-b border-white/10 pb-3">
+            <button id="shopToggle" type="button" aria-expanded="false" aria-controls="shopSubmenu" class="flex items-center justify-between w-full text-left">
+              <p class="text-xl font-bold tracking-wider uppercase">SHOP LIST <span class="text-xs font-normal text-white/60 ml-2">店舗一覧</span></p>
+              <span id="shopIcon" class="text-2xl font-light text-[#ea3700]">+</span>
+            </button>
+            <div id="shopSubmenu" class="hidden mt-4 ml-4 space-y-3 text-sm font-medium text-white/85">
+              <a href="./index.html#store-hodogaya" class="block hover:text-[#ea3700]">ー　保土ヶ谷店</a>
+              <a href="./index.html#store-minamirinkan" class="block hover:text-[#ea3700]">ー　南林間店</a>
+              <a href="./index.html#store-nakayama" class="block hover:text-[#ea3700]">ー　中山店</a>
             </div>
-            <div class="flex flex-col gap-2 bg-[#EA3700] rounded w-[6.5%] min-w-17.5 items-center py-4">
-                <img src="assets/sticky2.png" class="w-auto" alt="" />
-                <span
-                    class="tracking-[20%] text-white [writing-mode:vertical-rl] [text-orientation:upright] font-bold">無料体験予約</span>
-            </div>
+          </div>
+          <a href="./menu.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">MENU / PRICE <span class="text-xs font-normal text-white/60 ml-2">メニュー・料金</span></p></a>
+          <a href="./flow.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">FLOW / FAQ <span class="text-xs font-normal text-white/60 ml-2">ご利用の流れ</span></p></a>
+          <a href="./index.html#voice" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">VOICE <span class="text-xs font-normal text-white/60 ml-2">お客様の声</span></p></a>
+          <a href="./staff.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">STAFF BLOG <span class="text-xs font-normal text-white/60 ml-2">スタッフブログ</span></p></a>
+          <a href="./index.html#news" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">NEWS <span class="text-xs font-normal text-white/60 ml-2">お知らせ</span></p></a>
+          <a href="./recruit.html" class="block border-b border-white/10 pb-3"><p class="text-xl font-bold tracking-wider uppercase">RECRUIT <span class="text-xs font-normal text-white/60 ml-2">採用情報</span></p></a>
         </div>
-    </section>
-
-    <div class="flex justify-start w-[72%] md:w-1/3 items-center gap-5 md:px-20 md:pt-10 p-10">
-        <p>HOME</p>
-        <span class="flex-1 h-px bg-black"></span>
-        <p class="whitespace-nowrap">メニュー・料金</p>
+        <div class="mt-8 space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <a href="./contact.html#line-contact" class="bg-[#4CC764] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky1.png" class="w-5" alt="" />LINEで簡単予約</a>
+            <a href="./contact.html#contact-form" class="bg-[#ea3700] flex items-center justify-center gap-2 py-3 px-3 rounded-lg text-white font-bold text-xs"><img src="assets/sticky2.png" class="w-5" alt="" />お問い合わせ</a>
+          </div>
+          <div class="flex justify-between items-center pt-2">
+            <div class="flex items-center gap-4">
+              <a href="./index.html#video"><img src="assets/y.png" class="w-8" alt="YouTube" /></a>
+              <a href="./about.html"><img src="assets/fab.png" class="w-8" alt="Facebook" /></a>
+              <a href="./contact.html#line-contact"><img src="assets/sticky1.png" class="w-8" alt="LINE" /></a>
+            </div>
+            <span class="text-xs text-white/50">© 2026 HIBIKI</span>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <!-- menu -->
-    <section class="md:pb-10 md:pt-5 md:px-20 p-10 max-w-300 w-full mx-auto">
-        <div class="flex flex-col justify-center items-center gap-3">
-            <h1 class="md:text-[85px] text-[35px] font-bold">MENU/PRICE</h1>
-            <p class="md:text-[30px] text-[24px] font-bold">メニュー・料金一覧</p>
-            <p class="md:text-[16px] text-[14px] font-normal">
-                お客様の目的や体質に応じて、効果的なトレーニングメニューを提供します。
-            </p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-rows-2 gap-5 mt-16">
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center truncate">
-                    ボディメイクプログラム
-                </p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center truncate">
-                    パーソナルトレーニング
-                </p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center">整体</p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center truncate">
-                    アロマボディトリートメント
-                </p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center truncate">
-                    アロマフェイシャルトリートメント
-                </p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center">
-                    リフレクソロジー
-                </p>
-            </div>
-            <div class="border border-black py-4 px-6 rounded-full">
-                <p class="md:text-[15px] text-[12px] font-bold text-center truncate">
-                    腸活アロマ＆ヒートマット
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- program -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 my-10">
-                    <!-- Card 1 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                1ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　8回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    140,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限2ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                2ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　16回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    230,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限4ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                4ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　24回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    320,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限6ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- personal training -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 lg:gap-4 gap-6 my-10">
-                    <!-- 80分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                80分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    11,000<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        53,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        100,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        195,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 100分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                100分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    14,500<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        70,500<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        135,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        250,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 120分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                120分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    17,000<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        80,000
-                                        <span class="md:text-[17px] text-[14px] -ml-2"><span
-                                                class="md:text-[17px] text-[14px]">円</span></span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        150,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        285,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- treatment -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="overflow-hidden rounded-[10px] border border-[#A7A7A7] bg-white my-10">
-                    <!-- Header -->
-                    <div class="bg-black py-5 text-center">
-                        <h3 class="md:text-[20px] text-[16px] font-bold text-white">コース別料金</h3>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="lg:px-20 p-4">
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal">
-                                50分コース（精油なし／上半身or下半身）
-                            </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold "> 8,000<span
-                                    class="md:text-[17px] text-[14px]">円</span> </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 80分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                11,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 110分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                14,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 140分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                16,500<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 170分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                19,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> ご延長（20分毎） </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold "> 2,500円 </span>
-                        </div>
-
-                        <!-- Notes -->
-                        <div class="pt-5 pb-3 space-y-3">
-                            <div class="flex items-start gap-2">
-                                <span
-                                    class="mt-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e94c0a] text-[10px] font-bold text-white">
-                                    ✓
-                                </span>
-
-                                <p class="text-[16px] ">
-                                    他コースとセットでのご利用は、単体コースの合計額から
-                                    <span class="font-bold">【5%割引】</span>
-                                </p>
-                            </div>
-
-                            <div class="flex items-start gap-2">
-                                <span
-                                    class="mt-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e94c0a] text-[10px] font-bold text-white">
-                                    ✓
-                                </span>
-
-                                <p class="text-[16px] ">
-                                    トレーニングコースをご利用の方は、上記価格から
-                                    <span class="font-bold">【10%割引】</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- program -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex  justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 my-10">
-                    <!-- Card 1 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                1ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　8回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    140,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限2ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                2ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　16回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    230,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限4ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3 -->
-                    <div class="overflow-hidden rounded-xl border border-[#A7A7A7] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[20px] text-[16px] font-bold text-white">
-                                4ヶ月コース
-                            </h3>
-                        </div>
-
-                        <div class="px-8 py-6">
-                            <ul class="space-y-3 mb-5">
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    トレーニング回数　24回
-                                </li>
-
-                                <li class="flex items-center gap-2 md:text-[16px] text-[14px]">
-                                    <span
-                                        class="flex h-5 w-5 items-center justify-center rounded-full bg-[#EA3700] text-xs font-bold text-white">
-                                        ✓
-                                    </span>
-                                    食事管理アドバイス付き
-                                </li>
-                            </ul>
-
-                            <div class="text-center">
-                                <div class="font-bold md:text-[38px] text-[24px] leading-none tracking-tight">
-                                    320,000<span class="md:text-[23px] text-[18px]">円</span>
-                                </div>
-
-                                <p class="mt-3 text-sm">※有効期限6ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- personal training -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 lg:gap-4 gap-6 my-10">
-                    <!-- 80分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                80分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    11,000<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        53,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        100,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        195,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 100分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                100分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    14,500<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        70,500<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        135,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        250,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 120分コース -->
-                    <div class="overflow-hidden rounded-[10px] border border-[#c8c8c8] bg-white">
-                        <div class="bg-black py-5 text-center">
-                            <h3 class="md:text-[18px] text-[16px] font-bold text-white">
-                                120分コース
-                            </h3>
-                        </div>
-
-                        <div class="px-4">
-                            <div class="flex items-center justify-start gap-16 py-6">
-                                <span class="md:text-[18px] text-[16px]">1回券</span>
-                                <span class="md:text-[28px] text-[20px] font-bold">
-                                    17,000<span class="md:text-[17px] text-[14px]">円</span>
-                                </span>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">5回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        80,000
-                                        <span class="md:text-[17px] text-[14px] -ml-2"><span
-                                                class="md:text-[17px] text-[14px]">円</span></span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限6ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">10回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        150,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限12ヶ月</p>
-                            </div>
-
-                            <div class="border-t border-[#A7A7A7]"></div>
-
-                            <div class="py-5">
-                                <div class="flex items-center justify-start gap-16">
-                                    <span class="md:text-[18px] text-[16px]">20回券</span>
-                                    <span class="md:text-[28px] text-[20px] font-bold">
-                                        285,000<span class="md:text-[17px] text-[14px]">円</span>
-                                    </span>
-                                </div>
-                                <p class="mt-1 text-center text-[14px]">※有効期限24ヶ月</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- treatment -->
-    <section class="md:px-20 p-5 max-w-300 w-full mx-auto">
-        <div class="border-y border-black py-10">
-            <div class="flex justify-between items-center px-5 mb-10">
-                <div class="flex flex-col">
-                    <p class="md:text-[24px] text-[18px] font-bold">
-                        ボディメイクプログラム
-                    </p>
-                    <p class="md:text-[16px] text-[12px] font-bold">
-                        BODY MAKE PROGRAM
-                    </p>
-                </div>
-                <div class="flex justify-center items-center gap-2 w-[6%]">
-                    <span class="flex-1 h-px bg-black"></span>
-                    <span class="w-3 h-3 rounded-full bg-black block"></span>
-                </div>
-            </div>
-            <div class="bg-[#F4F4F4AD] p-10 m-5">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div class="flex flex-col justify-start gap-10">
-                        <div class="flex justify-start items-center gap-3">
-                            <span class="w-3 h-3 rounded-full bg-[#EA3700] block"></span>
-                            <p class="md:text-[20px] text-[16px] font-bold">
-                                プログラムの特徴
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                01
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                02
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                        <div class="flex justify-start gap-6 items-center">
-                            <p class="text-[#D9D9D9] md:text-[30px] text-[24px] font-bold">
-                                03
-                            </p>
-                            <p class="md:text-[15px] text-[12px] font-normal">
-                                お客様個別の「お食事デモメニュー」を作成します。<br />
-                                どのように食事をすれば目標に近づくか一目でわかる！
-                            </p>
-                        </div>
-                    </div>
-                    <img src="assets/menu-imp.png" alt="" />
-                </div>
-
-                <div class="overflow-hidden rounded-[10px] border border-[#A7A7A7] bg-white my-10">
-                    <!-- Header -->
-                    <div class="bg-black py-5 text-center">
-                        <h3 class="md:text-[20px] text-[16px] font-bold text-white">コース別料金</h3>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="lg:px-20 p-4">
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal">
-                                50分コース（精油なし／上半身or下半身）
-                            </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold "> 8,000<span
-                                    class="md:text-[17px] text-[14px]">円</span> </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 80分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                11,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 110分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                14,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 140分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                16,500<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> 170分コース </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold ">
-                                19,000<span class="md:text-[17px] text-[14px]">円</span> </span>
-                            </span>
-                        </div>
-
-                        <!-- Row -->
-                        <div class="flex items-center justify-between border-b border-[#A7A7A7] py-5">
-                            <span class="md:text-[18px] text-[14px] font-normal"> ご延長（20分毎） </span>
-
-                            <span class="md:text-[30px] text-[24px] font-bold "> 2,500円 </span>
-                        </div>
-
-                        <!-- Notes -->
-                        <div class="pt-5 pb-3 space-y-3">
-                            <div class="flex items-start gap-2">
-                                <span
-                                    class="mt-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e94c0a] text-[10px] font-bold text-white">
-                                    ✓
-                                </span>
-
-                                <p class="text-[16px] ">
-                                    他コースとセットでのご利用は、単体コースの合計額から
-                                    <span class="font-bold">【5%割引】</span>
-                                </p>
-                            </div>
-
-                            <div class="flex items-start gap-2">
-                                <span
-                                    class="mt-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e94c0a] text-[10px] font-bold text-white">
-                                    ✓
-                                </span>
-
-                                <p class="text-[16px] ">
-                                    トレーニングコースをご利用の方は、上記価格から
-                                    <span class="font-bold">【10%割引】</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button
-                    class="whitespace-nowrap flex justify-between items-center border border-black px-6 py-5 rounded-full mx-auto lg:w-[37%] mt-10">
-                    <span class="md:text-[16px] text-[14px] font-bold">大幅割引キャンペーン実施中</span>
-                    <div class="flex justify-center items-center gap-2 w-1/4">
-                        <span class="flex-1 h-px bg-black"></span>
-                        <span class="w-3 h-3 rounded-full bg-black block"></span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- contact -->
-    <section>
-        <div class="bg-cover bg-center w-full max-w-full" style="
-          background-image:
-            linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-            url(&quot;./assets/f.svg&quot;);
-        ">
-            >
-            <div class="flex flex-col justify-center gap-6 items-center md:p-16 p-7">
-                <h1 class="md:text-[85px] text-[35px] text-white font-bold">
-                    CONTACT
-                </h1>
-                <h2 class="text-white md:text-[38px] text-[25px] font-bold border-4 border-white p-4">
-                    無料体験予約受付中！
-                </h2>
-                <p class="text-white md:text-[26px] text-[20px] font-bold">
-                    ご予約はLINEまたはお問い合わせフォームより受け付けています。
-                </p>
-
-                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
-                    <button class="flex justify-center items-center gap-4 rounded-full bg-[#4CC764] p-5">
-                        <img src="assets/sticky1.png" alt="" />
-                        <p class="text-white md:text-[20px] text-[14px] font-normal">
-                            LINEから無料体験予約する
-                        </p>
-                    </button>
-                    <button class="flex justify-center items-center gap-4 rounded-full bg-[#EA3700] p-5">
-                        <img src="assets/sticky2.png" alt="" />
-                        <p class="text-white md:text-[20px] text-[14px] font-normal">
-                            フォームから予約する
-                        </p>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- footer -->
-    <footer class="bg-black text-white md:p-20 p-10">
-        <div
-            class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[150px_200px_200px_200px_200px] gap-5 items-start border-b border-white pb-5 mb-6">
-            <h3 class="md:text-[24px] text-[18px] font-bold">HOME</h3>
-            <div class="flex flex-col md:justify-center md:items-center gap-5">
-                <h3 class="md:text-[24px] text-[18px] font-bold">ABOUT HIBIKI</h3>
-                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-                    ー　HIBIKIについて<br />
-                    ー　お客様の声<br />
-                    ー　メニュー<br />
-                    ー　ご利用の流れ・FAQ<br />
-                    ー　スタッフ紹介<br />
-                    ー　採用情報
-                </p>
-            </div>
-            <div class="flex flex-col md:justify-center md:items-center gap-5">
-                <h3 class="md:text-[24px] text-[18px] font-bold">SHOP LIST</h3>
-                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-                    ー　保土ヶ谷店 <br />
-                    ー　南林間店<br />
-                    ー　中山店
-                </p>
-            </div>
-            <div class="flex flex-col md:justify-center md:items-center gap-5">
-                <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-                    ー　オーナーブログ<br />
-                    ー　スタッフブログ<br />
-                    ー　お知らせ
-                </p>
-            </div>
-            <div class="flex flex-col md:justify-center md:items-center gap-5">
-                <h3 class="md:text-[24px] text-[18px] font-bold">BLOG/NEWS</h3>
-                <p class="md:text-[16px] text-[12px] font-normal leading-loose">
-                    ー　お問い合わせ<br />
-                    ー　個人情報保護方針
-                </p>
-            </div>
-        </div>
-        <div class="flex flex-col md:flex-row justify-between md:gap-16 gap-7 items-center p-4">
-            <div class="flex md:flex-row flex-col justify-center md:gap-20 gap-7 items-center">
-                <div class="flex flex-col">
-                    <img src="assets/f-logo.svg" alt="" />
-                    <p class="font-normal md:text-[20px] text-[15px] md:text-left text-center">
-                        Private Gym & Salon
-                    </p>
-                </div>
-                <p class="md:text-[18px] text-[14px] font-normal">
-                    【営業時間】9:00〜22:00<br />
-                    【営業日】月曜〜日曜（不定休）
-                </p>
-            </div>
-            <div class="flex justify-center items-center gap-5">
-                <img src="assets/y.png" alt="" />
-                <img src="assets/fab.png" alt="" />
-                <img src="assets/sticky1.png" alt="" />
-            </div>
-        </div>
-        <p class="text-[14px] md:text-[18px] font-normal mt-4 md:text-left text-center">
-            ©️ 2026 HIBIKI
+  </header>
+
+  <!-- Floating Dock -->
+  <aside class="hidden lg:flex flex-col fixed right-0 top-1/3 z-40 gap-2.5" aria-label="クイック予約">
+    <a href="./contact.html#line-contact" class="hibiki-dock-btn bg-[#4CC764]">
+      <img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">LINE簡単予約</span>
+    </a>
+    <a href="./contact.html#contact-form" class="hibiki-dock-btn bg-[#EA3700]">
+      <img src="assets/sticky2.png" class="w-6 h-6 object-contain" alt="" />
+      <span class="text-xs font-bold tracking-[0.2em] [writing-mode:vertical-rl] [text-orientation:upright]">無料体験予約</span>
+    </a>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="border-b border-[#111111] bg-[#f6f5f2]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <span class="hibiki-eyebrow">PROGRAMS &amp; PRICING</span>
+      <h1 class="hibiki-display text-5xl sm:text-6xl lg:text-7xl mt-2">MENU</h1>
+      <p class="text-lg sm:text-xl font-bold mt-3">メニュー・料金</p>
+    </div>
+  </section>
+
+  <!-- Breadcrumb -->
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-2" aria-label="パンくずリスト">
+    <ol class="flex items-center gap-3 text-xs sm:text-sm text-[#525252]">
+      <li><a href="./index.html" class="hover:text-[#ea3700] font-medium">HOME</a></li>
+      <li class="w-8 h-px bg-[#111111]/40" aria-hidden="true"></li>
+      <li class="font-bold text-[#111111]">メニュー・料金</li>
+    </ol>
+  </nav>
+
+  <!-- Category Quick Navigation -->
+  <section class="py-12 md:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center space-y-3 mb-12" data-reveal>
+        <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl">MENU / PRICE</h2>
+        <p class="text-xl sm:text-2xl font-bold">メニュー・料金一覧</p>
+        <p class="text-sm sm:text-base text-[#525252]">
+          お客様の目的や体質に応じて、効果的なプログラムと施術をご提供します。
         </p>
-    </footer>
+      </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5" data-reveal>
+        <a href="#menu-bodymake"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          01. ボディメイクプログラム
+        </a>
+        <a href="#menu-personal"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          02. パーソナルトレーニング
+        </a>
+        <a href="#menu-seitai"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          03. 整体・コンディショニング
+        </a>
+        <a href="#menu-aroma-body"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          04. アロマボディトリートメント
+        </a>
+        <a href="#menu-aroma-facial"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          05. アロマフェイシャルトリートメント
+        </a>
+        <a href="#menu-reflexology"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate">
+          06. リフレクソロジー
+        </a>
+        <a href="#menu-chokatsu"
+          class="rounded-full border border-[#111111] py-3.5 px-5 text-xs sm:text-sm font-bold text-center hover:bg-[#111111] hover:text-white transition-colors truncate sm:col-span-2 lg:col-span-2">
+          07. 腸活アロマ＆ヒートマット
+        </a>
+      </div>
+    </div>
+  </section>
 
-            const menuBtn = document.getElementById("menuBtn");
-            const mobileMenu = document.getElementById("mobileMenu");
+  <!-- 01. Body Make Program -->
+  <section id="menu-bodymake" class="py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="border-y border-[#111111] py-10">
+        <div class="flex justify-between items-center mb-8" data-reveal>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">ボディメイクプログラム</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">BODY MAKE PROGRAM</p>
+          </div>
+          <div class="flex items-center gap-2 w-14">
+            <span class="flex-1 h-px bg-[#111111]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span>
+          </div>
+        </div>
 
-            const hamburgerIcon = document.getElementById("hamburgerIcon");
-            const closeIcon = document.getElementById("closeIcon");
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-10" data-reveal>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-[#ea3700] block"></span>
+                <p class="text-base sm:text-lg font-bold">プログラムの特徴</p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">01</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  お客様個別の「お食事デモメニュー」を作成します。<br />どのように食事をすれば目標に近づくか一目でわかります。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">02</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  HPA®性格・行動分析と身体アセスメントを組み合わせ、無理のないフォームと負荷で着実に引き締めます。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">03</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  整体やリカバリーケアも状況に応じて取り入れ、リバウンドしにくい理想のコンディションをつくります。
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img src="assets/menu-imp.png" class="w-full h-auto rounded-xl shadow-md" alt="ボディメイクプログラム" />
+            </div>
+          </div>
 
-            menuBtn.addEventListener("click", () => {
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-10">
+            <!-- 1ヶ月コース -->
+            <div class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">1ヶ月コース</h4>
+              </div>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <ul class="space-y-3 mb-6 text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>トレーニング回数　8回</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>食事管理アドバイス付き</span>
+                  </li>
+                </ul>
+                <div class="text-center border-t border-black/10 pt-5">
+                  <div class="font-display font-black text-3xl sm:text-4xl tabular-nums">
+                    140,000<span class="font-sans text-lg font-bold ml-1">円</span>
+                  </div>
+                  <p class="mt-2 text-xs text-[#525252]">※有効期限2ヶ月</p>
+                </div>
+              </div>
+            </div>
 
-                mobileMenu.classList.toggle("translate-x-full");
+            <!-- 2ヶ月コース (Popular) -->
+            <div class="hibiki-card rounded-2xl overflow-hidden flex flex-col border-2 border-[#ea3700] relative">
+              <span class="absolute top-3 right-3 rounded-full bg-[#ea3700] px-3 py-0.5 text-[10px] font-bold text-white">おすすめ</span>
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">2ヶ月コース</h4>
+              </div>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <ul class="space-y-3 mb-6 text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>トレーニング回数　16回</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>食事管理アドバイス付き</span>
+                  </li>
+                </ul>
+                <div class="text-center border-t border-black/10 pt-5">
+                  <div class="font-display font-black text-3xl sm:text-4xl tabular-nums text-[#ea3700]">
+                    230,000<span class="font-sans text-lg font-bold ml-1 text-[#111111]">円</span>
+                  </div>
+                  <p class="mt-2 text-xs text-[#525252]">※有効期限4ヶ月</p>
+                </div>
+              </div>
+            </div>
 
-                hamburgerIcon.classList.toggle("hidden");
-                closeIcon.classList.toggle("hidden");
+            <!-- 4ヶ月コース -->
+            <div class="hibiki-card rounded-2xl overflow-hidden flex flex-col">
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">4ヶ月コース</h4>
+              </div>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <ul class="space-y-3 mb-6 text-sm">
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>トレーニング回数　24回</span>
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-xs font-bold text-white">✓</span>
+                    <span>食事管理アドバイス付き</span>
+                  </li>
+                </ul>
+                <div class="text-center border-t border-black/10 pt-5">
+                  <div class="font-display font-black text-3xl sm:text-4xl tabular-nums">
+                    320,000<span class="font-sans text-lg font-bold ml-1">円</span>
+                  </div>
+                  <p class="mt-2 text-xs text-[#525252]">※有効期限6ヶ月</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                document.body.classList.toggle("overflow-hidden");
+          <div class="text-center">
+            <a href="./contact.html" class="hibiki-pill-btn">
+              <span>大幅割引キャンペーン実施中</span>
+              <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            });
+  <!-- 02. Personal Training -->
+  <section id="menu-personal" class="py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="border-b border-[#111111] pb-10">
+        <div class="flex justify-between items-center mb-8" data-reveal>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">パーソナルトレーニング</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">PERSONAL TRAINING</p>
+          </div>
+          <div class="flex items-center gap-2 w-14">
+            <span class="flex-1 h-px bg-[#111111]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span>
+          </div>
+        </div>
 
-        });
-        const shopToggle = document.getElementById("shopToggle");
-        const shopSubmenu = document.getElementById("shopSubmenu");
-        const shopIcon = document.getElementById("shopIcon");
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-10" data-reveal>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-[#ea3700] block"></span>
+                <p class="text-base sm:text-lg font-bold">プログラムの特徴</p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">01</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  目的に合わせて 80分・100分・120分の時間枠から最適なセッションを選べます。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">02</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  姿勢・呼吸・筋バランスを評価し、運動不足の解消から競技パフォーマンス向上まで幅広く対応します。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">03</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  回数券は有効期限6ヶ月〜24ヶ月とゆとりがあり、ご自身のペースで無理なく通えます。
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img src="assets/menu-imp.png" class="w-full h-auto rounded-xl shadow-md" alt="パーソナルトレーニング" />
+            </div>
+          </div>
 
-        if (shopToggle) {
-            shopToggle.addEventListener("click", () => {
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-10">
+            <!-- 80分コース -->
+            <div class="hibiki-card rounded-2xl overflow-hidden">
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">80分コース</h4>
+              </div>
+              <div class="p-6 divide-y divide-black/10">
+                <div class="flex items-center justify-between py-4">
+                  <span class="text-sm sm:text-base font-medium">1回券</span>
+                  <span class="font-display text-2xl font-bold tabular-nums">11,000<span class="font-sans text-sm ml-1">円</span></span>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">5回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">53,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限6ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">10回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">100,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限12ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">20回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">195,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限24ヶ月</p>
+                </div>
+              </div>
+            </div>
 
-                shopSubmenu.classList.toggle("hidden");
+            <!-- 100分コース -->
+            <div class="hibiki-card rounded-2xl overflow-hidden">
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">100分コース</h4>
+              </div>
+              <div class="p-6 divide-y divide-black/10">
+                <div class="flex items-center justify-between py-4">
+                  <span class="text-sm sm:text-base font-medium">1回券</span>
+                  <span class="font-display text-2xl font-bold tabular-nums">14,500<span class="font-sans text-sm ml-1">円</span></span>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">5回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">70,500<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限6ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">10回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">135,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限12ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">20回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">250,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限24ヶ月</p>
+                </div>
+              </div>
+            </div>
 
-                if (shopSubmenu.classList.contains("hidden")) {
-                    shopIcon.textContent = "+";
-                } else {
-                    shopIcon.textContent = "−";
-                }
+            <!-- 120分コース -->
+            <div class="hibiki-card rounded-2xl overflow-hidden">
+              <div class="bg-[#111111] py-5 text-center text-white">
+                <h4 class="text-lg font-bold">120分コース</h4>
+              </div>
+              <div class="p-6 divide-y divide-black/10">
+                <div class="flex items-center justify-between py-4">
+                  <span class="text-sm sm:text-base font-medium">1回券</span>
+                  <span class="font-display text-2xl font-bold tabular-nums">17,000<span class="font-sans text-sm ml-1">円</span></span>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">5回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">80,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限6ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">10回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">150,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限12ヶ月</p>
+                </div>
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-medium">20回券</span>
+                    <span class="font-display text-2xl font-bold tabular-nums">285,000<span class="font-sans text-sm ml-1">円</span></span>
+                  </div>
+                  <p class="mt-1 text-right text-xs text-[#525252]">※有効期限24ヶ月</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            });
-        }
-    </script>
+          <div class="text-center">
+            <a href="./contact.html" class="hibiki-pill-btn">
+              <span>大幅割引キャンペーン実施中</span>
+              <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Seitai / Treatment Courses -->
+  <section id="menu-seitai" class="py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="border-b border-[#111111] pb-10">
+        <div class="flex justify-between items-center mb-8" data-reveal>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">整体・コンディショニング</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">CHIROPRACTIC &amp; CONDITIONING</p>
+          </div>
+          <div class="flex items-center gap-2 w-14">
+            <span class="flex-1 h-px bg-[#111111]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span>
+          </div>
+        </div>
+
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-10" data-reveal>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-[#ea3700] block"></span>
+                <p class="text-base sm:text-lg font-bold">施術の特徴</p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">01</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  肩こり・腰痛・姿勢の歪みなど、不調の原因を見極めて根本から整えます。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">02</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  他コースやトレーニングとの併用で、より高い変化と割引特典をご利用いただけます。
+                </p>
+              </div>
+              <div class="flex items-start gap-5">
+                <span class="font-display text-2xl sm:text-3xl font-black text-[#d0d0d0] shrink-0">03</span>
+                <p class="text-xs sm:text-sm leading-relaxed text-[#333333]">
+                  お身体の状態に応じて 50分〜170分、20分毎の延長にも対応しています。
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img src="assets/menu-imp.png" class="w-full h-auto rounded-xl shadow-md" alt="整体・コンディショニング" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-black/15 bg-white overflow-hidden my-10 shadow-sm">
+            <div class="bg-[#111111] py-5 text-center text-white">
+              <h4 class="text-lg font-bold">コース別料金</h4>
+            </div>
+            <div class="p-6 sm:px-14 divide-y divide-black/10">
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">50分コース（精油なし／上半身or下半身）</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">8,000<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">80分コース</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">11,000<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">110分コース</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">14,000<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">140分コース</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">16,500<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">170分コース</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">19,000<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+              <div class="flex items-center justify-between py-4 gap-4">
+                <span class="text-sm sm:text-base">ご延長（20分毎）</span>
+                <span class="font-display text-2xl sm:text-3xl font-bold tabular-nums shrink-0">2,500<span class="font-sans text-sm ml-1">円</span></span>
+              </div>
+
+              <div class="py-5 space-y-2.5 text-sm">
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-[10px] font-bold text-white">✓</span>
+                  <p>他コースとセットでのご利用は、単体コースの合計額から <span class="font-bold text-[#ea3700]">【5%割引】</span></p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#ea3700] text-[10px] font-bold text-white">✓</span>
+                  <p>トレーニングコースをご利用の方は、上記価格から <span class="font-bold text-[#ea3700]">【10%割引】</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a href="./contact.html" class="hibiki-pill-btn">
+              <span>大幅割引キャンペーン実施中</span>
+              <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04-07. Aroma & Conditioning Menus -->
+  <section id="menu-aroma-body" class="py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+      <div class="border-b border-[#111111] pb-10" data-reveal>
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">アロマボディトリートメント</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">AROMA BODY TREATMENT</p>
+          </div>
+          <div class="flex items-center gap-2 w-14"><span class="flex-1 h-px bg-[#111111]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span></div>
+        </div>
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p class="text-sm sm:text-base leading-relaxed text-[#333333] max-w-2xl">
+            厳選された精油の香りとオールハンドのトリートメントで、深層部の緊張を解きほぐしながら巡りを促進。自律神経のバランスを整え、心身の疲労をやさしく癒します（コース別料金は上記 50分〜170分・延長料金体系にてご案内）。
+          </p>
+          <a href="./contact.html" class="hibiki-pill-btn shrink-0">
+            <span>詳細を問い合わせる</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div id="menu-aroma-facial" class="border-b border-[#111111] pb-10" data-reveal>
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">アロマフェイシャルトリートメント</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">AROMA FACIAL TREATMENT</p>
+          </div>
+          <div class="flex items-center gap-2 w-14"><span class="flex-1 h-px bg-[#111111]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span></div>
+        </div>
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p class="text-sm sm:text-base leading-relaxed text-[#333333] max-w-2xl">
+            表情筋の強張りやリンパの滞りにアプローチし、すっきりとした印象と健やかな素肌へ導くフェイシャルケア。首・デコルテまわりまで連動してケアすることで深いリラックス感をもたらします。
+          </p>
+          <a href="./contact.html" class="hibiki-pill-btn shrink-0">
+            <span>詳細を問い合わせる</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div id="menu-reflexology" class="border-b border-[#111111] pb-10" data-reveal>
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">リフレクソロジー</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">REFLEXOLOGY</p>
+          </div>
+          <div class="flex items-center gap-2 w-14"><span class="flex-1 h-px bg-[#111111]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span></div>
+        </div>
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p class="text-sm sm:text-base leading-relaxed text-[#333333] max-w-2xl">
+            足裏の反射区を的確に刺激し、立ち仕事やデスクワークによる脚のむくみ・冷え・全身のだるさをケア。トレーニング後のリカバリーとしても人気の高いコンディショニングメニューです。
+          </p>
+          <a href="./contact.html" class="hibiki-pill-btn shrink-0">
+            <span>詳細を問い合わせる</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div id="menu-chokatsu" class="pb-6" data-reveal>
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold">腸活アロマ＆ヒートマット</h3>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-widest text-[#525252] mt-1">INTESTINAL AROMA &amp; HEAT MAT</p>
+          </div>
+          <div class="flex items-center gap-2 w-14"><span class="flex-1 h-px bg-[#111111]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#ea3700] block"></span></div>
+        </div>
+        <div class="bg-[#f6f5f2] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p class="text-sm sm:text-base leading-relaxed text-[#333333] max-w-2xl">
+            ヒートマットで身体の芯から温めながら、お腹まわりのアロマケアで巡りと腸内環境をサポート。内側からのコンディション改善やボディメイクとの相乗効果を高めたい方におすすめです。
+          </p>
+          <a href="./contact.html" class="hibiki-pill-btn shrink-0">
+            <span>詳細を問い合わせる</span>
+            <span class="hibiki-btn-arrow" aria-hidden="true"><span class="hibiki-btn-line"></span><span class="hibiki-btn-dot"></span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA Banner -->
+  <section class="relative bg-cover bg-center text-white"
+    style="background-image: linear-gradient(rgba(12, 12, 12, 0.72), rgba(12, 12, 12, 0.78)), url('./assets/f.svg');">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 md:py-24 flex flex-col items-center text-center gap-6" data-reveal>
+      <h2 class="hibiki-display text-4xl sm:text-6xl lg:text-7xl">CONTACT</h2>
+      <p class="text-xl sm:text-3xl font-black border-2 border-white px-6 py-3">無料体験予約受付中！</p>
+      <p class="text-sm sm:text-xl font-medium text-white/90">ご予約はLINEまたはお問い合わせフォームより受け付けています。</p>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2 w-full sm:w-auto">
+        <a href="./contact.html#line-contact" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 rounded-full bg-[#4CC764] hover:bg-[#3ab352] px-8 py-4 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+          <img src="assets/sticky1.png" class="w-6 h-6 object-contain" alt="" /><span>LINEから無料体験予約する</span>
+        </a>
+        <a href="./contact.html#contact-form" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 rounded-full bg-[#EA3700] hover:bg-[#c92d00] px-8 py-4 text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+          <img src="assets/sticky2.png" class="w-6 h-6 object-contain" alt="" /><span>フォームから予約する</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b0b0b] text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 border-b border-white/15 pb-12 mb-10">
+        <div><a href="./index.html" class="font-display text-lg font-bold hover:text-[#ea3700]">HOME</a></div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">ABOUT HIBIKI</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html" class="hover:text-white">ー HIBIKIについて</a></li>
+            <li><a href="./index.html#voice" class="hover:text-white">ー お客様の声</a></li>
+            <li><a href="./menu.html" class="hover:text-white">ー メニュー</a></li>
+            <li><a href="./flow.html" class="hover:text-white">ー ご利用の流れ・FAQ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフ紹介</a></li>
+            <li><a href="./recruit.html" class="hover:text-white">ー 採用情報</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">SHOP LIST</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./index.html#store-hodogaya" class="hover:text-white">ー 保土ヶ谷店</a></li>
+            <li><a href="./index.html#store-minamirinkan" class="hover:text-white">ー 南林間店</a></li>
+            <li><a href="./index.html#store-nakayama" class="hover:text-white">ー 中山店</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">BLOG / NEWS</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./about.html#message" class="hover:text-white">ー 代表メッセージ</a></li>
+            <li><a href="./staff.html" class="hover:text-white">ー スタッフブログ</a></li>
+            <li><a href="./index.html#news" class="hover:text-white">ー お知らせ</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display text-base font-bold tracking-wider">CONTACT / LEGAL</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-white/75">
+            <li><a href="./contact.html" class="hover:text-white">ー お問い合わせ</a></li>
+            <li><a href="./privacy.html" class="hover:text-white">ー 個人情報保護方針</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-12">
+          <div class="text-center sm:text-left">
+            <img src="assets/f-logo.svg" class="h-9 w-auto mx-auto sm:mx-0" alt="HIBIKI" />
+            <p class="font-display text-xs tracking-widest text-white/70 mt-1.5">Private Gym &amp; Salon</p>
+          </div>
+          <p class="text-xs sm:text-sm text-white/80 leading-relaxed text-center sm:text-left">【営業時間】9:00〜22:00<br />【営業日】月曜〜日曜（不定休）</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="./index.html#video" aria-label="YouTube"><img src="assets/y.png" class="w-8 h-8 object-contain" alt="YouTube" /></a>
+          <a href="./about.html" aria-label="Facebook"><img src="assets/fab.png" class="w-8 h-8 object-contain" alt="Facebook" /></a>
+          <a href="./contact.html#line-contact" aria-label="LINE"><img src="assets/sticky1.png" class="w-8 h-8 object-contain" alt="LINE" /></a>
+        </div>
+      </div>
+      <p class="text-xs text-white/50 mt-8 text-center md:text-left">© 2026 HIBIKI</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" class="hibiki-back-top" aria-label="ページ上部へ戻る">↑</button>
+  <script src="./src/js/main.js" defer></script>
 </body>
 
 </html>

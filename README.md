@@ -1,131 +1,115 @@
-# HIBIKI Website
+# HIBIKI Website (`hibika`)
 
-Static multi-page website for HIBIKI, a Japanese personal training and body conditioning brand. The site presents HIBIKI's services, training flow, staff/blog content, pricing, contact information, privacy policy, and recruitment details.
+Static multi-page marketing and reservation website for **HIBIKI** (*Private Gym & Salon* — operated by 合同会社SMY), presenting HIBIKI's Resonance Method (*共鳴メソッド™*), 7 specialized training & salon menus, usage flow & FAQ, staff blog, recruitment details, contact options, and privacy policy.
 
 ## Project Overview
 
-This project is built as a plain HTML/CSS website with Tailwind CSS utilities. Each page is a standalone HTML file that shares common layout patterns such as the desktop navigation, mobile menu overlay, floating reservation links, contact call-to-action, and footer.
+This project is built as a responsive static HTML5 multi-page website powered by **Tailwind CSS v4** and a shared **Vanilla JavaScript** UI controller (`src/js/main.js`). Every page shares a consistent design system (`src/styles/main.css`), sticky glass navigation, mobile slide-over drawer, quick-booking dock, contact CTA banner, and footer.
+
+### Key UI/UX & Structural Highlights
+
+- **Modular Asset & Source Organization:** Shared design tokens, component styles, and motion utilities live in `src/styles/main.css`; shared interactive behaviors live in `src/js/main.js`; HTML validation/link verification lives in `scripts/verify-site.mjs`.
+- **Design System & Typography:** Uses `Noto Sans JP` + `Plus Jakarta Sans` with signature vermilion accent (`#EA3700`), LINE green (`#4CC764`), warm stone surfaces (`#F6F5F2`), and responsive typographic scale.
+- **Interactive Micro-Interactions & Motion:**
+  - Scroll reading progress bar, sticky header elevation, and back-to-top button.
+  - Scroll-triggered staggered reveal animations (`IntersectionObserver` + `prefers-reduced-motion` support).
+  - Desktop store dropdown, mobile drawer with `Escape` & link-dismissal, and accessible `aria-expanded` states.
+  - Interactive FAQ accordions (`flow.html`), Staff blog category filters (`staff.html`), Recruit role tabs (`recruit.html`), Contact form validation feedback (`contact.html`), and guarded Swiper v11 testimonial carousel (`index.html`).
 
 ## Pages
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page with hero, method intro, points, menu preview, voices, staff, locations, blog/news, and contact CTA. |
-| `about.html` | About HIBIKI, unique method, company information, and representative message. |
-| `flow.html` | Usage flow and FAQ. |
-| `menu.html` | Service menu and pricing details. |
-| `staff.html` | Staff blog / staff content listing. |
-| `contact.html` | Contact and reservation form page. |
-| `privacy.html` | Privacy policy. |
-| `recruit.html` | Recruitment page with work style, career path, desired profile, and job information. |
+| [`index.html`](index.html) | Home page with hero, studio highlights strip, Resonance Method 4-pillar summary, intro video, concern cards, 5 Points, interactive 7-menu grid, Swiper Voices carousel, staff preview, 3 store locations, blog preview, news, and contact CTA. |
+| [`about.html`](about.html) | Brand philosophy (7 cards), 4-step Resonance Science, Method 01–03 details, representative message, and company profile (合同会社SMY). |
+| [`flow.html`](flow.html) | 5-step client onboarding flow and interactive FAQ accordions. |
+| [`menu.html`](menu.html) | Category quick-navigation pills and detailed service/pricing cards for all 7 programs. |
+| [`staff.html`](staff.html) | Staff blog journal grid with interactive category filtering. |
+| [`contact.html`](contact.html) | Phone reservation banner, 3-store LINE contact cards, and accessible inquiry/reservation form with client-side validation feedback. |
+| [`privacy.html`](privacy.html) | Privacy policy, Google Analytics disclosure, and contact desk. |
+| [`recruit.html`](recruit.html) | Recruitment overview, 6 workplace benefits, 4 career/independence support cards, representative message, and interactive role tabs (Personal Trainer / Aroma Therapist). |
 
 ## Tech Stack
 
-- HTML5
-- Tailwind CSS v4
-- Vanilla JavaScript for the mobile menu and submenu toggles
-- Swiper CDN on the home page for carousel behavior
-- Static image/SVG assets stored in `assets/`
+- **HTML5** (8 semantic static pages)
+- **Tailwind CSS v4** (`tailwindcss` & `@tailwindcss/cli` `^4.3.0`)
+- **Vanilla JavaScript** (`src/js/main.js` — shared navigation, scroll reveals, accordions, tabs, filters, form feedback)
+- **Swiper v11** (CDN on `index.html` for the client testimonial carousel)
+- **Node.js** verification script (`scripts/verify-site.mjs`)
 
 ## Folder Structure
 
 ```text
 .
-+-- assets/             # Images, SVGs, icons, logos, and decorative assets
-+-- dist/
-|   +-- output.css      # Generated Tailwind CSS used by every HTML page
-+-- index.css           # Tailwind input file
-+-- index.html          # Home page
-+-- about.html
-+-- flow.html
-+-- menu.html
-+-- staff.html
-+-- contact.html
-+-- privacy.html
-+-- recruit.html
-+-- package.json
-+-- package-lock.json
+├── assets/                  # Static images, logos, and icons
+├── dist/
+│   └── output.css           # Compiled & minified Tailwind CSS (generated by npm run build)
+├── scripts/
+│   └── verify-site.mjs      # Verifies links, asset paths, and HTML/CSS hygiene across all pages
+├── src/
+│   ├── js/
+│   │   └── main.js          # Shared UI interaction & scroll-reveal controller
+│   └── styles/
+│       └── main.css         # Tailwind v4 entry, @theme tokens, components, and motion styles
+├── index.css                # Legacy entry alias importing ./src/styles/main.css
+├── index.html
+├── about.html
+├── flow.html
+├── menu.html
+├── staff.html
+├── contact.html
+├── privacy.html
+├── recruit.html
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
 ## Getting Started
 
-Install dependencies:
+1. **Install dependencies:**
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-Build Tailwind CSS:
+2. **Build Tailwind CSS:**
 
-```bash
-npx @tailwindcss/cli -i ./index.css -o ./dist/output.css
-```
+   ```bash
+   npm run build
+   ```
 
-Watch CSS while editing:
+3. **Watch CSS while editing:**
 
-```bash
-npx @tailwindcss/cli -i ./index.css -o ./dist/output.css --watch
-```
+   ```bash
+   npm run watch
+   ```
 
-Open `index.html` in a browser, or serve the folder with any static file server.
+4. **Verify all HTML links, assets, and markup:**
 
-Example:
+   ```bash
+   npm run check
+   ```
 
-```bash
-npx serve .
-```
+5. **Preview locally with any static server:**
 
-## Development Notes
-
-- All pages load the generated stylesheet from `./dist/output.css`.
-- Most styling is written directly in HTML using Tailwind utility classes.
-- `index.css` currently only imports Tailwind:
-
-```css
-@import "tailwindcss";
-```
-
-- The mobile menu JavaScript is repeated in each HTML page. If navigation behavior changes, update every page or move the shared script into a common JavaScript file.
-- Header, footer, floating reservation buttons, and contact CTA markup are also repeated across pages. Keep these sections synchronized when making site-wide changes.
-- The home page includes Swiper from a CDN:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-```
-
-## Assets
-
-The `assets/` directory contains all visual materials used by the site, including:
-
-- HIBIKI logo and footer logo
-- Hero and section illustrations
-- Menu, staff, career, location, and contact visuals
-- Social/contact icons
-- Sticky reservation button images
-
-When replacing assets, keep filenames the same if possible to avoid updating references across multiple HTML files.
+   ```bash
+   npx serve .
+   ```
 
 ## Deployment
 
-This is a static website, so it can be deployed to any static hosting provider, including:
-
-- Netlify
-- Vercel
-- GitHub Pages
-- Cloudflare Pages
-- Any traditional web server
-
-Before deploying, regenerate `dist/output.css` after HTML or class changes:
+Because `dist/` is excluded in `.gitignore`, regenerate `dist/output.css` before deploying to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, or standard web servers):
 
 ```bash
-npx @tailwindcss/cli -i ./index.css -o ./dist/output.css
+npm run build
+npm run check
 ```
 
-Then upload the HTML files, `assets/`, `dist/`, and package files if needed for future builds.
+Then deploy the root `.html` files, `assets/`, `src/js/`, and `dist/`.
 
-## Known Maintenance Items
+## Notes
 
-- `package.json` does not currently define build or watch scripts. Consider adding scripts for easier CSS generation.
-- The project has no automated tests.
-- Navigation and footer markup are duplicated across pages.
-- Several forms and CTA buttons are static in the HTML and may need backend/service integration before production use.
+- All pages load `./dist/output.css` and `./src/js/main.js`.
+- `contact.html` performs client-side validation and confirmation feedback without a backend server; connect a form endpoint or managed form service if server-side email/CRM delivery is needed.
+- Large Figma-exported `.svg` files in `assets/` contain embedded raster images; converting them to compressed WebP/PNG is recommended for further production load-time optimization.
